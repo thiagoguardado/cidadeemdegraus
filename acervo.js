@@ -1,4 +1,11 @@
 // Cada entrada reúne as publicações da mesma escadaria. Coordenadas por cidade.
+const commons='https://commons.wikimedia.org/wiki/File:Porto_Alegre_Av_Borges_de_Medeiros_'
+const arquivo={
+ morro:['A propriedade na Rua Santo Inácio, em 1928','Revista do Município, ano II, nº 16, p. 18 · autoria desconhecida',''],
+ obras:['As arcadas durante a construção do viaduto, década de 1920','Museu Joaquim Felizardo · reprodução de Tetraktys, Wikimedia Commons','https://viadutootaviorocha.com.br/historia/'],
+ dia:['A escadaria e as galerias à luz do dia, década de 1940','Autoria desconhecida · Wikimedia Commons · domínio público',commons+'e_Viaduto_Ot%C3%A1vio_Rocha_d%C3%A9c1940.jpg'],
+ noite:['A Borges de Medeiros iluminada, década de 1940','Autoria desconhecida · Wikimedia Commons · domínio público',commons+'Noturna_d%C3%A9c1940.jpg']
+}
 const towns={
  'Nova Petrópolis':[-51.114,-29.376],
  'Porto Alegre':[-51.23,-30.03],
@@ -22,7 +29,7 @@ const fotos={
 const stairs=[
  {
   id:'camerino',name:'Escadaria da Rua Camerino',city:'Porto Alegre',district:'Petrópolis',
-  photo:'camerino',hero:'historia/casa',articlePhoto:'historia/casa',youtube:'DHbe864_qxA',tiktok:'7719989622742338834',
+  photo:'camerino',articlePhoto:'acervo/camerino3',youtube:'DHbe864_qxA',
   heading:'A pedra, a paineira e a estrela',
   story:'No fim da Rua Camerino, os carros precisam dar a volta. Quem vai a pé pode seguir pelos degraus de pedra até a Rua Guararapes. Na descida, o muro acompanha a curva do terreno junto ao jardim da Casa da Estrela.\n\nA data de construção da escada continua em aberto. Para entender o que mudou ao redor dela, vale olhar os desenhos da casa e as fotografias que a arquiteta Inês Martina Lersch reuniu em seu estudo sobre o conjunto.',
   timeline:[
@@ -30,7 +37,7 @@ const stairs=[
    ['1999–2004','A paisagem ganha proteção','O levantamento da Prefeitura e do Ritter identifica a escada como elemento importante da paisagem de Petrópolis. Em 2004, o município declara a paineira junto aos degraus imune ao corte.',[0,1]],
    ['2008','A vista de quem sobe','Na vista 9 da figura 7 do artigo de Lersch, a paineira fica à esquerda dos degraus. Acima do muro, aparece a torre da casa.',[0]],
    ['2013','No inventário da cidade','A casa e a escadaria entram no inventário cultural de Porto Alegre.',[2]],
-   ['2018–2019','Da residência ao ateliê','Maria Ana Krack registra a casa em 2018. No ano seguinte, o município permite o uso do imóvel pela Associação dos Escultores do Estado do Rio Grande do Sul.',[3,4]]
+   ['2018–2019','Da residência ao ateliê','Maria Ana Krack registra a casa em 2018. No ano seguinte, o município permite o uso do imóvel pela Associação dos Escultores do Estado do Rio Grande do Sul.',[3,4],'historia/casa']
   ],
   refs:[
    ['Inês Martina Lersch • A Casa da Estrela e o seu entorno, ENANPUR, 2011','https://anpur.org.br/site/anais/ena14/ARQUIVOS/GT2-607-671-20110106162837.pdf'],
@@ -42,7 +49,7 @@ const stairs=[
  },
  {
   id:'24-de-maio',name:'Escadaria 24 de Maio',city:'Porto Alegre',district:'Centro Histórico',
-  photo:'maio',articlePhoto:'historia/maio',youtube:'OkilJLkydnU',tiktok:'7720284407369633042',
+  photo:'maio',articlePhoto:'historia/maio',youtube:'OkilJLkydnU',
   heading:'Uma rua para ler na subida',
   story:'Quem sobe da Avenida Desembargador André da Rocha em direção à Rua Duque de Caxias vê as cores primeiro. Chegando perto, dá para ler frases de moradores e trechos de poemas escritos nos azulejos. Na descida, as palavras somem de vista.\n\nO caminho já era usado por quem ia buscar água numa fonte pública no fim do século XVIII. Ficou conhecido como Beco da Fonte e, mais tarde, Beco do Jacques.',
   timeline:[
@@ -59,19 +66,20 @@ const stairs=[
  },
  {
   id:'ricaldone',name:'Escadaria do Ricaldone',city:'Porto Alegre',district:'Floresta e Moinhos de Vento',
-  photo:'capa',illustration:true,youtube:'WcRvYnyRO1A',tiktok:'7717373396861963541',
+  photo:'acervo/ricaldone1',articlePhoto:'acervo/ricaldone3',youtube:'WcRvYnyRO1A',
   heading:'Dois caminhos no morro',
   story:'Entre a Rua Marquês do Pombal e a Rua Santo Inácio, uma escadaria art déco vence a encosta do Morro Ricaldone. As árvores hoje escondem parte da vista que se abria para a cidade.\n\nHá outra escada no morro. Ela ficou atrás do cercamento da área verde. A passagem entre os bairros Floresta e Moinhos de Vento é a que percorremos na caminhada.',
   timeline:[
+   ['1928','Antes da escadaria','Na Rua Santo Inácio, a casa do médico José Ricaldone já se destacava na paisagem. Uma fotografia publicada em outubro registra a torre e a varanda da propriedade que deu nome ao morro.',[4],'morro'],
    ['1941–1943','Os primeiros lances','A planta de 1941 desenha dois pequenos lances no sopé do morro, na prancha XI-17-B. Estudos atribuem a Christiano de La Paix Gelbert o projeto art déco de 1943. A data da inauguração permanece em aberto.',[0,1,2]],
    ['Década de 1940','O desenho da escada à vista','Uma fotografia reproduzida na página 5 do relatório da DW Engenharia mostra os patamares e as muretas claras na encosta aberta. A legenda atribui a imagem à época da inauguração.',[3]],
    ['2013','Um levantamento do morro','O trabalho de Alfredo Rossoni Luvison na UFRGS documenta a escada principal, a pequena praça do topo e a segunda escada na encosta.',[2]]
   ],
-  refs:[cartografia,festugato,['Alfredo Rossoni Luvison • Ocupando o Morro Ricaldone, Faculdade de Arquitetura da UFRGS, 2013','https://lume.ufrgs.br/handle/10183/95592'],relatorio]
+  refs:[cartografia,festugato,['Alfredo Rossoni Luvison • Ocupando o Morro Ricaldone, Faculdade de Arquitetura da UFRGS, 2013','https://lume.ufrgs.br/handle/10183/95592'],relatorio,['Revista do Município de Porto Alegre • Ano II, nº 16, outubro de 1928, p. 18','']]
  },
  {
   id:'amor',name:'Escadaria do Amor',city:'Porto Alegre',district:'Centro Histórico',
-  photo:'historia/amor',youtube:'bvvmemXZ0F8',tiktok:'7714797227708894516',
+  photo:'historia/amor',youtube:'bvvmemXZ0F8',
   heading:'A escada que escapou de um túnel',
   story:'Vista da Rua Coronel Fernando Machado, a escadaria da Rua General João Manoel se abre em dois braços de pedra. Acima deles, o arco do belvedere emoldura o alto da ladeira.\n\nUm túnel previsto no Plano Diretor de 1959 teria demolido a escadaria. A obra ficou no papel. Quase um século depois da construção, ainda é possível comparar a mesma vista da base em fotografias de épocas diferentes.',
   timeline:[
@@ -160,18 +168,18 @@ const stairs=[
   district:"Centro Histórico",
   heading:"Quatro estações sobre a avenida",
   story:"Da Rua Duque de Caxias, a cidade parece seguir em linha reta. Basta descer alguns degraus para encontrar outra rua inteira passando por baixo, a Avenida Borges de Medeiros.\n\nOs passeios do viaduto têm nomes de estações do ano. A caminhada começa pelo Inverno, passa pelo Teatro de Arena e sobe pela Primavera. Perto do fim, aparece também o Passeio Verão.",
-  timeline:[["1926–1928", "Um corte no morro", "A abertura da avenida interrompe o caminho da Duque de Caxias. O projeto de Manoel Barbosa Assumpção Itaqui e Duilio Bernardi restabelece a ligação pelo alto.", [0]], ["1932", "A cidade em dois níveis", "O viaduto é entregue à população. As escadas permitem passar a pé de uma rua à outra, enquanto a avenida segue pelo vão central.", [0, 1]], ["1988", "Patrimônio municipal", "Porto Alegre tomba o viaduto em 31 de outubro. Um registro no acervo do BIEV mostra a vista de quem olha a cidade do alto da estrutura.", [0, 2]], ["Dezembro de 2026", "Depois da filmagem", "Em 15 de dezembro, depois da nossa caminhada, a Prefeitura anunciou a reabertura das quatro escadarias internas.", [3]]],
-  refs:[["Viaduto Otávio Rocha • História da construção", "https://viadutootaviorocha.com.br/historia/"], ["Prefeitura de Porto Alegre • Mapas digitais e plantas históricas", "https://prefeitura.poa.br/smamus/planejamento-urbano/mapas-digitais"], ["BIEV/UFRGS • Vista do alto do Viaduto Otávio Rocha", "https://www.acervosbiev.com/colecoes-fotograficas/vista-do-alto-do-viaduto-otavio-rocha/"], ["Prefeitura de Porto Alegre • Reabertura das escadarias internas", "https://www.prefeitura.poa.br/smpg/noticias/escadarias-internas-do-viaduto-otavio-rocha-sao-reabertas-para-o-publico"]]
+  timeline:[["1926–1928", "Um corte no morro", "A abertura da avenida interrompe o caminho da Duque de Caxias. O projeto de Manoel Barbosa Assumpção Itaqui e Duilio Bernardi restabelece a ligação pelo alto.", [0],"obras"], ["1932", "A cidade em dois níveis", "O viaduto é entregue à população. As escadas permitem passar a pé de uma rua à outra, enquanto a avenida segue pelo vão central.", [0, 1]], ["Década de 1940","A avenida de dia e à noite","Duas fotografias tomadas do alto do viaduto mostram a Borges de Medeiros em direção ao Guaíba. De dia, procure a escadaria à direita. À noite, as fileiras de luzes desenham o caminho da avenida.",[4,5],["dia","noite"]], ["1988", "Patrimônio municipal", "Porto Alegre tomba o viaduto em 31 de outubro. Um registro no acervo do BIEV mostra a vista de quem olha a cidade do alto da estrutura.", [0, 2]], ["Dezembro de 2026", "Depois da filmagem", "Em 15 de dezembro, depois da nossa caminhada, a Prefeitura anunciou a reabertura das quatro escadarias internas.", [3]]],
+  refs:[["Viaduto Otávio Rocha • História da construção", "https://viadutootaviorocha.com.br/historia/"], ["Prefeitura de Porto Alegre • Mapas digitais e plantas históricas", "https://prefeitura.poa.br/smamus/planejamento-urbano/mapas-digitais"], ["BIEV/UFRGS • Vista do alto do Viaduto Otávio Rocha", "https://www.acervosbiev.com/colecoes-fotograficas/vista-do-alto-do-viaduto-otavio-rocha/"], ["Prefeitura de Porto Alegre • Reabertura das escadarias internas", "https://www.prefeitura.poa.br/smpg/noticias/escadarias-internas-do-viaduto-otavio-rocha-sao-reabertas-para-o-publico"], ...[arquivo.dia,arquivo.noite].map(([caption,credit,url])=>[caption+" • "+credit,url])]
  }
 ].map(s=>({...s,uf:'RS',xy:towns[s.city]}))
 
 // Uma publicação por formato. ID nulo mantém o acesso ao canal identificado como tal.
 // Somente itens já públicos na lista de vídeos e na grade do perfil.
 const publications={
- 'camerino':{duration:'5:16',short:null,walk:null},
- '24-de-maio':{duration:'6:09',short:null,walk:null},
- 'amor':{duration:'5:29',walk:null},
- 'ricaldone':{duration:'5:02',walk:null},
+ 'camerino':{duration:'5:16',storyTikTok:'7719989622742338834'},
+ '24-de-maio':{duration:'6:09',storyTikTok:'7720284407369633042'},
+ 'amor':{duration:'5:29',storyTikTok:'7714797227708894516'},
+ 'ricaldone':{duration:'5:02',storyTikTok:'7717373396861963541'},
  'por-do-sol':{duration:'6:55'},
  'esperanca':{duration:'4:50'},
  'miolo':{duration:'2:17'},
@@ -180,4 +188,163 @@ const publications={
  'ponte':{duration:'2:57'},
  'getulio':{duration:'5:38'},
  'kalfelz':{duration:'5:36'}
+}
+
+const caminhadas = {
+ "miolo": [
+  [
+   "acervo/miolo5",
+   "O trecho de pedra sob as árvores"
+  ],
+  [
+   "acervo/miolo11",
+   "Os degraus entre os muros baixos"
+  ],
+  [
+   "acervo/miolo18",
+   "O jardim além da subida"
+  ]
+ ],
+ "kalfelz": [
+  [
+   "acervo/kalfelz6",
+   "Os lances entre os muros claros"
+  ],
+  [
+   "acervo/kalfelz14",
+   "A chegada à rua no alto da escada"
+  ],
+  [
+   "acervo/kalfelz25",
+   "O corrimão acompanha a descida"
+  ]
+ ],
+ "esperanca": [
+  [
+   "acervo/esperanca1",
+   "As palavras pintadas nos degraus"
+  ],
+  [
+   "acervo/esperanca6",
+   "A pedra entre a vegetação"
+  ],
+  [
+   "acervo/esperanca10",
+   "A descida em direção à rua"
+  ]
+ ],
+ "viaduto": [
+  [
+   "acervo/viaduto6",
+   "O mural junto à passagem"
+  ],
+  [
+   "acervo/viaduto11",
+   "Os arcos vistos da avenida"
+  ],
+  [
+   "acervo/viaduto24",
+   "O piso junto às lojas da galeria"
+  ]
+ ],
+ "centenario": [
+  [
+   "acervo/centenario3",
+   "O caminho sob as árvores"
+  ],
+  [
+   "acervo/centenario21",
+   "O corrimão no centro do lance"
+  ],
+  [
+   "acervo/centenario27",
+   "A calçada junto à praça"
+  ]
+ ],
+ "getulio": [
+  [
+   "acervo/getulio5",
+   "O corrimão divide a escada"
+  ],
+  [
+   "acervo/getulio17",
+   "A calçada junto à escadaria"
+  ],
+  [
+   "acervo/getulio26",
+   "O caminho arborizado entre os lances"
+  ]
+ ],
+ "ponte": [
+  [
+   "acervo/ponte10",
+   "Os degraus de metal vistos de baixo"
+  ],
+  [
+   "acervo/ponte13",
+   "A passarela entre as treliças"
+  ],
+  [
+   "acervo/ponte14",
+   "A ponte vista da margem"
+  ]
+ ],
+ "camerino": [
+  [
+   "acervo/camerino3",
+   "A passagem de pedra entre os dois muros"
+  ],
+  [
+   "acervo/camerino2",
+   "A rua junto à passagem"
+  ]
+ ],
+ "24-de-maio": [
+  [
+   "acervo/24-de-maio2",
+   "As fachadas acompanham o desnível da rua"
+  ],
+  [
+   "acervo/24-de-maio3",
+   "Um gato no patamar"
+  ]
+ ],
+ "ricaldone": [
+  [
+   "acervo/ricaldone1",
+   "O lance de entrada à sombra das árvores"
+  ],
+  [
+   "acervo/ricaldone3",
+   "O caminho de volta à calçada"
+  ],
+  [
+   "acervo/ricaldone2",
+   "A copa das árvores sobre a passagem"
+  ]
+ ],
+ "amor": [
+  [
+   "acervo/amor1",
+   "O arco azul na base da escadaria"
+  ],
+  [
+   "acervo/amor2",
+   "O lance central visto de baixo"
+  ],
+  [
+   "acervo/amor3",
+   "As cores da balaustrada na curva da escada"
+  ]
+ ],
+ "por-do-sol": [
+  [
+   "acervo/por-do-sol2",
+   "A passagem estreita entre os muros"
+  ],
+  [
+   "acervo/por-do-sol3",
+   "A orla do Guaíba ao fim da descida"
+  ]
+ ]
 }

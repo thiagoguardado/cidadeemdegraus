@@ -3,13 +3,13 @@ function integrar(posts, stairs, publications){
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
  const key=t=>norm(t).replace(/^(?:escadas?|escadarias?) (?:da rua |do |das |da |de |dos )?/,'').replace(/ (?:caminhada|antes e depois|como era).*$/,'')
  const safe=t=>typeof t==='string'?t.replace(/[^\p{L}\p{M}\p{N} .,?!:()/ºª–—-]/gu,'').trim().slice(0,98):''
- const used=new Set(stairs.flatMap(s=>[s.youtube,s.tiktok,publications[s.id]?.short,publications[s.id]?.walk]).filter(Boolean))
+ const used=new Set(stairs.flatMap(s=>[s.youtube,s.tiktok,publications[s.id]?.short,publications[s.id]?.storyTikTok]).filter(Boolean))
  for(const post of posts){
   const {id,platform}=post
   if(used.has(id)||typeof id!=='string'||!['youtube','short','tiktok'].includes(platform))continue
   if(!(platform==='tiktok'?/^\d{17,20}$/:/^[A-Za-z0-9_-]{11}$/).test(id))continue
   used.add(id)
-  const name=safe(post.name),city=safe(post.city),uf=/^[A-Z]{2}$/.test(post.uf)?post.uf:''
+  const name=safe(post.name).replace(/^(?:você (?:conhece|lembra d[ao]) |como (?:era |é )?|a história d[ao] )/i,"").replace(/^(?:a|as) (?=escad)/i,""),city=safe(post.city),uf=/^[A-Z]{2}$/.test(post.uf)?post.uf:''
   if(!name)continue
   const phrase=' '+norm(name)+' '
   const matches=stairs.filter(s=>{
@@ -29,20 +29,20 @@ function integrar(posts, stairs, publications){
   if(!s.xy&&city&&Array.isArray(post.xy)&&post.xy.length===2&&post.xy.every(x=>Number.isFinite(x)&&Math.abs(x)<180))s.xy=post.xy
   const info=publications[s.id]
   const duration=/^\d{1,3}:\d\d(?::\d\d)?$/.test(post.duration)?post.duration:''
+  const history=platform==="short"||platform==="tiktok"&&(post.kind==="story"||(!post.kind&&/antes|historia|voce conhece|voce lembra/.test(norm(post.name))))
   if(platform==='youtube'&&!s.youtube){
    s.youtube=id
    if(duration)info.duration=duration
   }else if(platform==='short'&&!info.short){
    info.short=id
-   info.shortTitle=name
-  }else if(platform==='tiktok'&&!s.tiktok){
+  }else if(platform==='tiktok'&&!history&&!s.tiktok){
    s.tiktok=id
-  }else if(platform==='tiktok'&&info.walk===null){
-   info.walk=id
+  }else if(platform==='tiktok'&&history&&!info.storyTikTok){
+   info.storyTikTok=id
   }else{
    const href=platform==='tiktok'?'https://www.tiktok.com/@escadasporai/video/'+id:
      platform==='short'?'https://www.youtube.com/shorts/'+id:'https://www.youtube.com/watch?v='+id
-   ;(info.extra??=[]).unshift({type:platform,label:name,duration,href,direct:true})
+   ;(info.extra??=[]).unshift({type:platform,history,duration,href,direct:true})
   }
  }
 }

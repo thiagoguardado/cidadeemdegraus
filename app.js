@@ -67,7 +67,7 @@ function picture(s){
 }
 function cover(s){
  const url=picture(s)
- return `<img loading="lazy" src="${url}" alt="${s.illustration?'Ilustração do Cidade em Degraus':''}" referrerpolicy="no-referrer">`
+ return `<img data-cover="${s.id}" loading="lazy" src="${url}" alt="${s.illustration?'Ilustração do Cidade em Degraus':''}" referrerpolicy="no-referrer">`
 }
 document.addEventListener('error',e=>{
  if(e.target.matches?.('img')&&!e.target.src.endsWith('/marca.jpg'))e.target.src='assets/marca.jpg'
@@ -79,7 +79,7 @@ function card(s){
  return `<article><a href="#escada/${s.id}">
  <div class="thumb">${cover(s)}${s.story?`<span class="tag">${icon('book')}Com história</span>`:''}</div>
  <h3>${s.name}</h3>${locationText(s)}</a>${credito(s.photo,true)}
- ${save(s)}<button class="play" aria-label="Vídeos de ${s.name}" data-video="${s.id}">${icon(s.youtube||s.tiktok||publications[s.id].short?'play':'search')}</button></article>`
+ ${save(s)}<button class="play" aria-label="Vídeos de ${s.name}" data-video="${s.id}">${icon('play')}</button></article>`
 }
 function rows(items){
  return items.map(s=>`<div class="row"><a href="#escada/${s.id}">${cover(s)}<div>${s.name}${locationText(s)}${credito(s.photo)}</div></a>${save(s)}</div>`).join('')
@@ -100,29 +100,62 @@ function openPanel(html,type=''){
 }
 function videosFor(s){
  const info=publications[s.id]
- const name=s.id==='camerino'?'Escadarias da Rua Camerino':s.name
  const list=[]
- if(!s.auto||s.youtube)list.push({type:'youtube',label:'Caminhada completa',duration:info.duration,
-  direct:!!s.youtube,href:s.youtube?'https://www.youtube.com/watch?v='+s.youtube:youtubeChannel+'/search?query='+encodeURIComponent(name)})
- if('short' in info)list.push({type:'short',label:info.shortTitle||(s.id==='camerino'?'A história da Camerino':'Como a escadaria ganhou cor'),href:info.short?'https://www.youtube.com/shorts/'+info.short:youtubeChannel+'/shorts',direct:!!info.short})
- const post=(id,label)=>({type:'tiktok',label,href:id?tiktokProfile+'/video/'+id:tiktokProfile,direct:!!id})
- if('walk' in info)list.push(post(info.walk,'Caminhada'))
- if(!s.auto||s.tiktok)list.push(post(s.tiktok,'walk' in info?'Antes e agora':s.auto?'Vídeo no TikTok':'Caminhada'))
- return list.concat(info.extra||[])
+ const add=(type,id,history,duration)=>{
+  if(!id)return
+  const base={youtube:'https://www.youtube.com/watch?v=',short:'https://www.youtube.com/shorts/',tiktok:tiktokProfile+'/video/'}
+  list.push({type,href:base[type]+id,history,duration})
+ }
+ add('youtube',s.youtube,false,info.duration)
+ add('tiktok',s.tiktok,false)
+ add('short',info.short,true)
+ add('tiktok',info.storyTikTok,true)
+ return list.concat(info.extra||[]).map(v=>({...v,direct:true,label:v.history?'História da escadaria':'Caminhada completa'}))
 }
 function mediaSection(s){
  const videos=videosFor(s)
- const primary=videos.find(v=>v.direct)||videos[0]
+ const primary=videos[0]
+ if(!primary)return ''
  const platform=v=>({youtube:'YouTube',short:'YouTube Shorts',tiktok:'TikTok'})[v.type]
- const badge=v=>v.direct?platform(v):v.type==='youtube'?'Buscar no YouTube':v.type==='short'?'Abrir Shorts':'Abrir perfil'
- const poster=`<a class="poster ${primary.type}" href="${primary.href}" target="_blank" rel="noopener" aria-label="${badge(primary)} · ${s.name}">${cover(s)}<span>${icon(primary.direct?'play':'search')}</span><b>${badge(primary)} ↗</b></a>`
+ const groups=[...new Set(videos.map(v=>v.label))]
+ const rows=groups.map(label=>{
+  const links=videos.filter(v=>v.label===label)
+  return `<div class="videoGroup"><h3>${label}</h3><div>${links.map((v,i)=>{
+   const number=links.slice(0,i).filter(other=>other.type===v.type).length+1
+   const title=platform(v)+(number>1?' '+number:'')+(v.duration?' · '+v.duration:'')
+   return `<a href="${v.href}" target="_blank" rel="noopener" class="publication ${v.type}" aria-label="${label} · ${title}">${title} ↗</a>`
+  }).join('')}</div></div>`
+ }).join('')
+ const poster=`<a class="poster ${primary.type}" href="${primary.href}" target="_blank" rel="noopener" aria-label="${platform(primary)} · ${s.name}">${cover(s)}<span>${icon('play')}</span><b>${platform(primary)} ↗</b></a>`
  return `<section id="film">${s.story?'<h2>Vídeos</h2>':''}${poster}${credito(s.photo,true)}
- <div class="videoList">${videos.map(v=>`<a href="${v.href}" target="_blank" rel="noopener" class="publication ${v.type}" aria-label="${platform(v)} · ${v.label} · ${badge(v)}">
- <div><small>${platform(v)}${v.duration?' · '+v.duration:''}</small>${v.label}</div><span>${v.direct?'Assistir':v.type==='youtube'?'Buscar no canal':v.type==='short'?'Abrir Shorts':'Abrir perfil'} ↗</span></a>`).join('')}</div>
+ <div class="videoList">${rows}</div>
  ${s.creditUrl?`<small>Informações • <a class="source" href="${s.creditUrl}" target="_blank" rel="noopener">Turismo Nova Petrópolis ↗</a></small>`:''}
  <div class="social filmLinks">${socialLinks('follow')}</div></section>`
 }
+function framedPhoto(src,alt,credit){
+ return `<figure><button class="expand" aria-label="Ampliar foto — ${alt}"><img loading="lazy" src="assets/${src}.webp" alt="${alt}"><span>${icon('search')}</span></button><figcaption>${alt} · ${credit}</figcaption></figure>`
+}
+function archiveCredit(src){
+ const [,author,url]=arquivo[src]
+ const by=url?citation([author,url]):author
+ return src==='obras'?by+' · '+citation(['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']):by
+}
+function walkImage(s,[src,caption]){
+ return framedPhoto(src,caption,citation(['Cidade em Degraus','https://www.youtube.com/watch?v='+s.youtube]))
+}
+function gallery(s){
+ const frames=caminhadas[s.id]?.filter(([src])=>src!==s.articlePhoto&&src!==s.photo)
+ if(!frames?.length)return ''
+ return `<section class="walkPhotos"><h2>Ao longo da caminhada</h2><div>${frames.map(frame=>walkImage(s,frame)).join('')}</div></section>`
+}
 function archiveImage(src){
+ if(Array.isArray(src))return src.map(archiveImage).join('')
+ if(arquivo[src])return framedPhoto('acervo/'+src,arquivo[src][0],archiveCredit(src))
+ if(src.startsWith('acervo/')){
+  const s=stairs.find(stair=>stair.articlePhoto===src)
+  return walkImage(s,caminhadas[s.id].find(([id])=>id===src))
+ }
+
  if(src.endsWith('-caminhada')){
   const s=stairs.find(stair=>stair.articlePhoto===src)
   return `<figure><button class="expand" aria-label="Ampliar imagem"><img loading="lazy" src="assets/${src}.webp" alt="${s.name} durante a caminhada"><span>${icon('search')}</span></button><figcaption>Imagem da caminhada · <a class="source" href="https://www.youtube.com/watch?v=${s.youtube}" target="_blank" rel="noopener">Cidade em Degraus ↗</a></figcaption></figure>`
@@ -135,17 +168,30 @@ function citation([label,url],n){
  const name=(n?n+'. ':'')+label
  return url?`<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`:`<p>${name}</p>`
 }
+function originalPhoto(s,year){
+ const photo={
+  'getulio-12 de fevereiro de 1940':[0,'Cidade Alta vista do céu no fim dos anos 1940 · Museu do Imigrante, foto A-028, anexo IV'],
+  'camerino-2008':[0,'A paineira e os degraus em 2008 · Inês Lersch, figura 7, vista 9'],
+  '24-de-maio-1937':[0,'Belvedere em 1937 · Arquivo Adriana Bednarz, BIEV/UFRGS, pp. 152–153'],
+  'amor-1928–1929':[0,'Duas vistas de 1929 · Taísa Festugato, figuras 22 e 24, pp. 43 e 45'],
+  'ricaldone-Década de 1940':[3,'A escadaria na inauguração · Relatório DW, p. 5']
+ }[s.id+'-'+year]
+ if(!photo)return ''
+ const [i,title]=photo
+ return `<a class="archiveLink" href="${s.refs[i][1]}" target="_blank" rel="noopener"><strong>Ver no acervo original ↗</strong>${title}</a>`
+}
 function timeline(s){
  return `<section id="history"><h2>Linha do tempo</h2><ol>${s.timeline.map(([year,title,body,ids,picture])=>
-  `<li><time>${year}</time><div><h3>${title}</h3><p>${body}</p>${picture?archiveImage(picture):''}
+  `<li><time>${year}</time><div><h3>${title}</h3><p>${body}</p>${picture?archiveImage(picture):''}${originalPhoto(s,year)}
   <details><summary>${ids.length===1?'Fonte':'Fontes deste período'}</summary>${ids.map(i=>citation(s.refs[i],i+1)).join('')}</details></div></li>`
  ).join('')}</ol></section>`
 }
 function credits(){
  const photos=Object.keys(fotos).map(src=>`<p>${fotos[src][2]}<br>${credito(src,true)}</p>`).join('')
  openPanel(`<h2>Créditos e fontes</h2>
- <p>Caminhadas e filmagens de Thiago Guardado para o Cidade em Degraus. As capas desenhadas são ilustrações do projeto. Cada história traz os documentos usados na pesquisa, por período.</p>
+ <p>Caminhadas e filmagens de Thiago Guardado para o Cidade em Degraus. Cada história traz os documentos usados na pesquisa, por período.</p>
  <h3>Fotografias</h3><p>Agência Porto Alegre. Cada ficha do Banco de Imagens indica a autoria e as condições de uso.</p>${photos}
+ <h3>Registros históricos</h3>${Object.keys(arquivo).map(key=>`<p>${arquivo[key][0]}<br>${archiveCredit(key)}</p>`).join('')}
  <h3>Mapa</h3><p>Limites e relevo de <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth ↗</a>. Coordenadas municipais de <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">Kelvin S. do Prado ↗</a> · <a href="assets/municipios.txt" target="_blank">Licença MIT</a>.</p>
  <h3>Tipografia</h3><p><a href="https://github.com/productiontype/Newsreader" target="_blank" rel="noopener">Newsreader ↗</a> · <a href="assets/newsreader.txt" target="_blank">Licença OFL</a><br><a href="https://github.com/googlefonts/dm-fonts" target="_blank" rel="noopener">DM Sans ↗</a> · <a href="assets/dmsans.txt" target="_blank">Licença OFL</a></p>
  <p>YouTube e TikTok são marcas de seus respectivos titulares.</p>`,'about credits')
@@ -168,6 +214,7 @@ function showDetail(s){
  <section id="text" class="${s.illustration?'prose':''}"><div><div class="label">${s.district}</div><h2>${s.heading}</h2>${s.story.split('\n\n').map(t=>'<p>'+t+'</p>').join('')}</div>
  ${archiveImage(s.articlePhoto||s.photo)}</section>
  ${timeline(s)}
+ ${gallery(s)}
  ${movie}
  <section id="refs"><h2>Referências</h2>${s.refs.map((r,i)=>citation(r,i+1)).join('')}</section>
  </div>`:`<div class="wrap solo">${utilities}<h1>${s.name}</h1>${locationText(s)}<p>${s.intro}</p>${movie}</div>`)+
@@ -248,8 +295,7 @@ document.addEventListener('click',e=>{
  }
  if(vid){
   if(target.closest('#detail')){moveTo($('#film'));playHere()}
-  else if(!byId(vid).youtube&&byId(vid).tiktok)window.open(tiktokProfile+'/video/'+byId(vid).tiktok,'_blank','noopener')
-  else if(!byId(vid).youtube&&publications[vid].short)window.open('https://www.youtube.com/shorts/'+publications[vid].short,'_blank','noopener')
+  else if(!byId(vid).youtube&&videosFor(byId(vid)).length===1)window.open(videosFor(byId(vid))[0].href,'_blank','noopener')
   else location.hash='escada/'+vid+'/video'
  }
  if(target.hash&&target.origin===location.origin&&target.pathname===location.pathname&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
