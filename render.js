@@ -152,7 +152,7 @@ function detailHTML(s){
  const movie=mediaSection(s)
  return (s.story?`
  <div class="feature" data-escada="${s.id}" style="--image:url(${s.hero?'assets/'+s.hero+'.webp':picture(s)})">
- <div class="wrap">${utilities}<div><div class="label">Escadarias do Brasil</div>
+ <div class="wrap">${utilities}<div><div class="label">História da escadaria</div>
  <h1>${s.name}</h1>${locationText(s)}<div class="actions">${watch(s)}</div></div></div><div class="featureCredit">${credito(s.hero||s.photo,true)|| (s.illustration?'Ilustração · Cidade em Degraus':'')}</div></div>
  <div class="jump">${sections.map(([id,label])=>`<button data-jump="${id}">${label}</button>`).join('')}</div>
  <div class="wrap editorial">
@@ -183,8 +183,8 @@ const summaries={
 }
 function metadata(s){
  const place=s&&[s.city,s.uf].filter(Boolean).join(', ')
- const title=s?[s.name,place].filter(Boolean).join(' em ')+' | Cidade em Degraus':'Cidade em Degraus | Escadarias do Brasil em vídeos e fotos'
- const description=s?summaries[s.id]||('Conheça '+s.name+(place?' em '+place:'')+'. Veja os vídeos do Cidade em Degraus e explore outras escadarias no mapa.'):'Explore o mapa de escadarias do Brasil. Conheça a história das escadas de Porto Alegre e da Serra Gaúcha com fotos antigas e caminhadas em vídeo.'
+ const title=s?[s.name,place].filter(Boolean).join(' em ')+' | Cidade em Degraus':'Cidade em Degraus | Escadarias em vídeos e fotos'
+ const description=s?summaries[s.id]||('Conheça '+s.name+(place?' em '+place:'')+'. Veja os vídeos do Cidade em Degraus e explore outras escadarias no mapa.'):'Explore as escadarias no mapa, acompanhe as caminhadas em vídeo e conheça a história dos lugares por meio de fotos antigas.'
  const url=siteURL+(s?stairLink(s):'')
  const coverStair=s||featured[0]
  const image=siteURL+(coverStair?.photo?picture(coverStair):'assets/marca.jpg')

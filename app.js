@@ -165,7 +165,7 @@ function route(initial=false){
  }
  if(hash==='#creditos'){credits();return}
  if(hash==='#projeto'){
-  openPanel('<h2>O projeto</h2><p>Uma escada pode ser um atalho para casa, uma arquibancada na festa do bairro ou um caminho de peregrinação.</p><p>O Cidade em Degraus registra em vídeo as escadarias brasileiras. Em algumas delas, voltamos no tempo para descobrir como surgiram e quem as transformou.</p><small>Um projeto de @thiagoguardado • YouTube @cidadeemdegraus e TikTok @escadasporai.</small>','about')
+  openPanel('<h2>O projeto</h2><p>Uma escada pode ser um atalho para casa, uma arquibancada na festa do bairro ou um caminho de peregrinação.</p><p>O Cidade em Degraus registra em vídeo as escadarias que fazem parte da vida das cidades. Em algumas delas, voltamos no tempo para descobrir como surgiram e quem as transformou.</p><small>Um projeto de @thiagoguardado • YouTube @cidadeemdegraus e TikTok @escadasporai.</small>','about')
   return
  }
  const home=$('#home'),detail=$('#detail'),wasHome=!home.hidden

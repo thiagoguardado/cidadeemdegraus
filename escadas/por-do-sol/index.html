@@ -25,9 +25,9 @@
 <script defer src="publicacoes.js?v=34cba6dd5c3b"></script>
 <script defer src="integrar.js?v=3d02985c82f4"></script>
 <script defer src="globe.js?v=18150c3af1aa"></script>
-<script defer src="render.js?v=202f6cdde778"></script>
+<script defer src="render.js?v=3bebe886e10b"></script>
 <script defer src="analytics.js?v=829d656f2202"></script>
-<script defer src="app.js?v=c96ac2688702"></script>
+<script defer src="app.js?v=a74dc3e846c4"></script>
 <script defer src="config.js?v=c9b644436e3e"></script>
 <script defer src="comunidade.js?v=9b3ec0f4b4b3"></script>
 <noscript><style>
@@ -61,7 +61,7 @@
 <canvas id="earth" width="640" height="640" tabindex="0" aria-label="Globo terrestre. Arraste ou use as setas para girar."></canvas>
 <svg id="leaders" aria-hidden="true"></svg><div id="points"></div>
 </div>
-<div id="zoom"><button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button><button aria-label="Voltar ao Brasil" data-icon="center"></button></div>
+<div id="zoom"><button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button><button aria-label="Restaurar a vista inicial do mapa" data-icon="center"></button></div>
 <div class="hint" data-icon="rotate">Arraste para girar</div>
 </div>
 <div id="places"></div>
@@ -88,7 +88,7 @@
 </main>
 <main id="detail">
  <div class="feature" data-escada="por-do-sol" style="--image:url(assets/historia/sol.webp)">
- <div class="wrap"><div class="utilities"><a id="return" href="#acervo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" fill="none"/></svg>Voltar</a><div><button class="save" data-save="por-do-sol" aria-pressed="false" aria-label="Salvar Escadaria Pôr do Sol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button id="share" aria-label="Compartilhar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2" fill="none"/></svg></button></div></div><div><div class="label">Escadarias do Brasil</div>
+ <div class="wrap"><div class="utilities"><a id="return" href="#acervo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" fill="none"/></svg>Voltar</a><div><button class="save" data-save="por-do-sol" aria-pressed="false" aria-label="Salvar Escadaria Pôr do Sol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button id="share" aria-label="Compartilhar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2" fill="none"/></svg></button></div></div><div><div class="label">História da escadaria</div>
  <h1>Escadaria Pôr do Sol</h1><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span><div class="actions"><button class="cta" data-video="por-do-sol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>Assistir vídeo</button></div></div></div><div class="featureCredit"><a class="photoBy" href="https://bancodeimagens.portoalegre.rs.gov.br/imagem/92041" target="_blank" rel="noopener noreferrer">Pedro Piegas / PMPA ↗</a></div></div>
  <div class="jump"><button data-jump="text">História</button><button data-jump="history">Cronologia</button><button data-jump="film">Vídeos</button><button data-jump="refs">Referências</button></div>
  <div class="wrap editorial">
