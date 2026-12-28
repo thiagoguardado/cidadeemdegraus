@@ -493,11 +493,47 @@ footer small a{line-height:2}
 #hero[data-escada=camerino]{background-size:max(100%,clamp(465px,64svh,655px)) auto}
 .feature[data-escada=camerino]{background-size:cover,cover,max(100%,clamp(465px,64svh,655px)) auto}
 img[data-cover=camerino]{object-position:center 83%}
-#hero[data-escada=ricaldone]{background-size:max(100%,1170px) auto;background-position:center}
-.feature[data-escada=ricaldone]{background-position:center;background-size:cover,cover,max(100%,clamp(745px,107svh,1100px)) auto}
 @media(min-width:800px){.walkPhotos>div:has(figure:nth-child(3)){grid-template-columns:repeat(3,1fr)}}
 .walkPhotos h2{margin-bottom:24px}
 .walkPhotos>div:has(figure:only-child){max-width:540px}
 .walkPhotos .expand img[src*="acervo/"]{object-fit:cover}
 #text .expand:has([src*="acervo/"]){display:block;aspect-ratio:16/9;overflow:hidden;border-radius:12px}
 #text .expand img[src*="acervo/"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Preserva o retrato da subida e mantém o vão central na capa panorâmica. */
+#hero[data-escada=ricaldone],.feature[data-escada=ricaldone],img[data-cover=ricaldone]{
+ background-position:center 49%;object-position:center 54%
+}
+#hero[data-escada=viaduto],.feature[data-escada=viaduto],img[data-cover=viaduto]{
+ background-position:43% 28%;object-position:43% 32%
+}
+@media(min-width:700px){
+ #hero[data-escada=ricaldone],.feature[data-escada=ricaldone]{
+  --retrato:min(52vw,640px);
+  background-color:#15392f;background-repeat:no-repeat;
+  background-position:right 50%;background-size:var(--retrato) auto
+ }
+ #hero[data-escada=ricaldone]:before{
+  background:linear-gradient(to left,transparent calc(var(--retrato) * .69),#15392f var(--retrato)),linear-gradient(0deg,#0a201b80,transparent 35%)
+ }
+ .feature[data-escada=ricaldone]{
+  background-image:linear-gradient(to left,transparent calc(var(--retrato) * .74),#15392f var(--retrato)),var(--image);
+  background-size:cover,var(--retrato) auto
+ }
+ :is(#hero,.feature)[data-escada=ricaldone] h1{max-width:47vw;font-size:clamp(49px,6.1vw,98px)}
+}
+@media(max-width:699px){
+ #hero[data-escada=viaduto],.feature[data-escada=viaduto]{
+  --panorama:min(142vw,720px);
+  --sombra:linear-gradient(0deg,#132f28 1%,#132f28bb 24%,transparent 68%,#10151044);
+  background-color:#132f28;background-repeat:no-repeat;background-position:43% top;background-size:var(--panorama) auto
+ }
+ #hero[data-escada=viaduto]:before{background:var(--sombra) top center / 100% calc(var(--panorama) * .666) no-repeat}
+ .feature[data-escada=viaduto]{
+  background-image:var(--sombra),var(--image);
+  background-size:100% calc(var(--panorama) * .666),var(--panorama) auto
+ }
+}
+@media(min-width:700px){
+ :is(#hero,.feature)[data-escada=viaduto] h1{max-width:5.4em;font-size:clamp(50px,6vw,96px)}
+}

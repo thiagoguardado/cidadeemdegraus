@@ -20,6 +20,7 @@ const relatorio=['DW Engenharia e Prefeitura de Porto Alegre • Relatório do M
 const banco='https://bancodeimagens.portoalegre.rs.gov.br/imagem/'
 // Cada foto externa tem um registro independente. A fonte define os termos de reprodução.
 const fotos={
+ 'historia/viaduto-arcadas':['Alex Rocha',174560,'Viaduto Otávio Rocha visto da Avenida Borges de Medeiros, 16 de dezembro de 2026',2480,1653],
  'historia/casa':['Maria Ana Krack',20220,'Casa da Estrela vista do jardim, 30 de novembro de 2018',1800,1200],
  'historia/maio':['Luciano Lanes',54033,'Manutenção na Rua 24 de Maio, 4 de fevereiro de 2021',1800,1200],
  'historia/amor':['Maria Ana Krack',21616,'Degraus coloridos na Rua João Manoel, 10 de janeiro de 2019',1800,1013],
@@ -66,7 +67,7 @@ const stairs=[
  },
  {
   id:'ricaldone',name:'Escadaria do Ricaldone',city:'Porto Alegre',district:'Floresta e Moinhos de Vento',
-  photo:'acervo/ricaldone1',articlePhoto:'acervo/ricaldone3',youtube:'WcRvYnyRO1A',
+  photo:'ricaldone-subida',tiktok:'7698113295106051346',articlePhoto:'acervo/ricaldone3',youtube:'WcRvYnyRO1A',
   heading:'Dois caminhos no morro',
   story:'Entre a Rua Marquês do Pombal e a Rua Santo Inácio, uma escadaria art déco vence a encosta do Morro Ricaldone. As árvores hoje escondem parte da vista que se abria para a cidade.\n\nHá outra escada no morro. Ela ficou atrás do cercamento da área verde. A passagem entre os bairros Floresta e Moinhos de Vento é a que percorremos na caminhada.',
   timeline:[
@@ -162,13 +163,13 @@ const stairs=[
   refs:[["Vagner Caliari Boni • Bairro Cidade Alta, Arquivo Histórico de Bento Gonçalves, 2024, p. 9", "https://www.bentogoncalves.rs.gov.br/wp-content/uploads/2026/08/AHBG-Bairro-Cidade-Alta.pdf"], ["Carolina Abelin • Escadarias de Bento Gonçalves, Bunker da Cultura, 2011", "https://bunkerdacultura.blogspot.com/2011/07/escadarias-de-bento-goncalvesrs.html"], ["Prefeitura de Bento Gonçalves • Artista Dalcir Marcon", "https://www.bentogoncalves.rs.gov.br/casa-das-artes-recebe-a-nova-exposicao-do-escultor-dalcir-marcon/"]]
  },
  {id:'viaduto',name:'Viaduto Otávio Rocha',city:'Porto Alegre',tiktok:'7708934705101409544',
-  photo:"viaduto",
+  photo:"historia/viaduto-arcadas",
   articlePhoto:"viaduto-caminhada",
   youtube:"vtSQDHyg5t4",
   district:"Centro Histórico",
   heading:"Quatro estações sobre a avenida",
   story:"Da Rua Duque de Caxias, a cidade parece seguir em linha reta. Basta descer alguns degraus para encontrar outra rua inteira passando por baixo, a Avenida Borges de Medeiros.\n\nOs passeios do viaduto têm nomes de estações do ano. A caminhada começa pelo Inverno, passa pelo Teatro de Arena e sobe pela Primavera. Perto do fim, aparece também o Passeio Verão.",
-  timeline:[["1926–1928", "Um corte no morro", "A abertura da avenida interrompe o caminho da Duque de Caxias. O projeto de Manoel Barbosa Assumpção Itaqui e Duilio Bernardi restabelece a ligação pelo alto.", [0],"obras"], ["1932", "A cidade em dois níveis", "O viaduto é entregue à população. As escadas permitem passar a pé de uma rua à outra, enquanto a avenida segue pelo vão central.", [0, 1]], ["Década de 1940","A avenida de dia e à noite","Duas fotografias tomadas do alto do viaduto mostram a Borges de Medeiros em direção ao Guaíba. De dia, procure a escadaria à direita. À noite, as fileiras de luzes desenham o caminho da avenida.",[4,5],["dia","noite"]], ["1988", "Patrimônio municipal", "Porto Alegre tomba o viaduto em 31 de outubro. Um registro no acervo do BIEV mostra a vista de quem olha a cidade do alto da estrutura.", [0, 2]], ["Dezembro de 2026", "Depois da filmagem", "Em 15 de dezembro, depois da nossa caminhada, a Prefeitura anunciou a reabertura das quatro escadarias internas.", [3]]],
+  timeline:[["1926–1928", "Um corte no morro", "A abertura da avenida interrompe o caminho da Duque de Caxias. O projeto de Manoel Barbosa Assumpção Itaqui e Duilio Bernardi restabelece a ligação pelo alto.", [0],"obras"], ["1932", "A cidade em dois níveis", "O viaduto é entregue à população. As escadas permitem passar a pé de uma rua à outra, enquanto a avenida segue pelo vão central.", [0, 1]], ["Década de 1940","A avenida de dia e à noite","Duas fotografias tomadas do alto do viaduto mostram a Borges de Medeiros em direção ao Guaíba. De dia, procure a escadaria à direita. À noite, as fileiras de luzes desenham o caminho da avenida.",[4,5],["dia","noite"]], ["1988", "Patrimônio municipal", "Porto Alegre tomba o viaduto em 31 de outubro. Um registro no acervo do BIEV mostra a vista de quem olha a cidade do alto da estrutura.", [0, 2]], ["Dezembro de 2026", "Depois da filmagem", "Em 15 de dezembro, depois da nossa caminhada, a Prefeitura anunciou a reabertura das quatro escadarias internas. No dia seguinte, Alex Rocha fotografou o vão central e as galerias a partir da Avenida Borges de Medeiros.", [3],"historia/viaduto-arcadas"]],
   refs:[["Viaduto Otávio Rocha • História da construção", "https://viadutootaviorocha.com.br/historia/"], ["Prefeitura de Porto Alegre • Mapas digitais e plantas históricas", "https://prefeitura.poa.br/smamus/planejamento-urbano/mapas-digitais"], ["BIEV/UFRGS • Vista do alto do Viaduto Otávio Rocha", "https://www.acervosbiev.com/colecoes-fotograficas/vista-do-alto-do-viaduto-otavio-rocha/"], ["Prefeitura de Porto Alegre • Reabertura das escadarias internas", "https://www.prefeitura.poa.br/smpg/noticias/escadarias-internas-do-viaduto-otavio-rocha-sao-reabertas-para-o-publico"], ...[arquivo.dia,arquivo.noite].map(([caption,credit,url])=>[caption+" • "+credit,url])]
  }
 ].map(s=>({...s,uf:'RS',xy:towns[s.city]}))
