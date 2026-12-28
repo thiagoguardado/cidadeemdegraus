@@ -20,14 +20,14 @@
 <script id="schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Escadas da Praça Centenário em Bento Gonçalves, RS | Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/centenario/","description":"Conheça as escadas da Praça Centenário em Bento Gonçalves. Veja a caminhada e descubra como os degraus se tornaram lugar de leitura e aprendizado.","image":"https://thiagoguardado.github.io/cidadeemdegraus/assets/centenario.webp","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/","inLanguage":"pt-BR"},"about":{"@type":"Place","name":"Escadas da Praça Centenário","address":{"@type":"PostalAddress","addressLocality":"Bento Gonçalves","addressRegion":"RS","addressCountry":"BR"}},"headline":"Escadas da Praça Centenário","author":{"@type":"Organization","name":"Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/"},"citation":["https://camarabento.rs.gov.br/portal/leis/vias-e-logradouros/pracas","https://www.bentogoncalves.rs.gov.br/prefeitura-realiza-mutirao-de-revitalizacao-na-praca-centenario/","https://www.bentogoncalves.rs.gov.br/escadaria-da-praca-centenario-recebe-acao-artistica-de-alunos-do-5o-ano-do-colegio-sagrado-coracao-de-jesus/"],"associatedMedia":[{"@type":"MediaObject","name":"Caminhada completa · Escadas da Praça Centenário","url":"https://www.youtube.com/watch?v=4C0aqUWruaA"},{"@type":"MediaObject","name":"Caminhada completa · Escadas da Praça Centenário","url":"https://www.tiktok.com/@escadasporai/video/7711166641798728968"}]}</script>
 <link rel="preload" as="image" href="assets/centenario.webp">
 <link rel="icon" href="assets/marca.jpg">
-<link rel="stylesheet" href="style.css?v=359dfaa35dee">
+<link rel="stylesheet" href="style.css?v=40cad2854c2d">
 <script defer src="acervo.js?v=43313aa05710"></script>
 <script defer src="publicacoes.js?v=34cba6dd5c3b"></script>
 <script defer src="integrar.js?v=3d02985c82f4"></script>
 <script defer src="globe.js?v=18150c3af1aa"></script>
-<script defer src="render.js?v=3bebe886e10b"></script>
+<script defer src="render.js?v=30bac8decda4"></script>
 <script defer src="analytics.js?v=829d656f2202"></script>
-<script defer src="app.js?v=a74dc3e846c4"></script>
+<script defer src="app.js?v=2f6722f16db9"></script>
 <script defer src="config.js?v=c9b644436e3e"></script>
 <script defer src="comunidade.js?v=9b3ec0f4b4b3"></script>
 <noscript><style>
@@ -47,10 +47,10 @@
 </div>
 </header>
 <main id="home" hidden>
-<section id="hero" aria-label="Escadarias em destaque">
+<section id="hero" class="heroBackdrop" aria-label="Escadarias em destaque">
 <div class="wrap">
 <div id="slide" aria-live="polite"></div>
-<div id="heroCredit"></div><div class="controls"><span id="counter"></span><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
+<div id="heroCredit"></div><div class="controls"><span id="counter"></span><button id="rotation" aria-label="Pausar destaques" hidden></button><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
 </div>
 </section>
 <section id="mapa" aria-label="Mapa interativo">

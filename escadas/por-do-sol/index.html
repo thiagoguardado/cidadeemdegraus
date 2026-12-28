@@ -20,14 +20,14 @@
 <script id="schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Escadaria Pôr do Sol em Porto Alegre, RS | Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/por-do-sol/","description":"Veja a Escadaria Pôr do Sol junto à Fundação Iberê Camargo, em Porto Alegre. Acompanhe a subida e descubra como as cores da orla chegaram aos degraus.","image":"https://thiagoguardado.github.io/cidadeemdegraus/assets/historia/sol.webp","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/","inLanguage":"pt-BR"},"about":{"@type":"Place","name":"Escadaria Pôr do Sol","address":{"@type":"PostalAddress","addressLocality":"Porto Alegre","addressRegion":"RS","addressCountry":"BR"}},"headline":"Escadaria Pôr do Sol","author":{"@type":"Organization","name":"Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/"},"citation":["https://bancodeimagens.portoalegre.rs.gov.br/imagem/92041","https://bancodeimagens.portoalegre.rs.gov.br/imagem/92043","https://gauchazh.clicrbs.com.br/porto-alegre/noticia/2022/07/arte-nos-degraus-pintura-de-escadaria-proxima-a-fundacao-ibere-camargo-e-finalizada-cl5eio8j6004m0168b2mewdso.html"],"associatedMedia":[{"@type":"MediaObject","name":"Caminhada completa · Escadaria Pôr do Sol","url":"https://www.youtube.com/watch?v=v4NdlvkmJWc"}]}</script>
 <link rel="preload" as="image" href="assets/historia/sol.webp">
 <link rel="icon" href="assets/marca.jpg">
-<link rel="stylesheet" href="style.css?v=359dfaa35dee">
+<link rel="stylesheet" href="style.css?v=40cad2854c2d">
 <script defer src="acervo.js?v=43313aa05710"></script>
 <script defer src="publicacoes.js?v=34cba6dd5c3b"></script>
 <script defer src="integrar.js?v=3d02985c82f4"></script>
 <script defer src="globe.js?v=18150c3af1aa"></script>
-<script defer src="render.js?v=3bebe886e10b"></script>
+<script defer src="render.js?v=30bac8decda4"></script>
 <script defer src="analytics.js?v=829d656f2202"></script>
-<script defer src="app.js?v=a74dc3e846c4"></script>
+<script defer src="app.js?v=2f6722f16db9"></script>
 <script defer src="config.js?v=c9b644436e3e"></script>
 <script defer src="comunidade.js?v=9b3ec0f4b4b3"></script>
 <noscript><style>
@@ -47,10 +47,10 @@
 </div>
 </header>
 <main id="home" hidden>
-<section id="hero" aria-label="Escadarias em destaque">
+<section id="hero" class="heroBackdrop" aria-label="Escadarias em destaque">
 <div class="wrap">
 <div id="slide" aria-live="polite"></div>
-<div id="heroCredit"></div><div class="controls"><span id="counter"></span><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
+<div id="heroCredit"></div><div class="controls"><span id="counter"></span><button id="rotation" aria-label="Pausar destaques" hidden></button><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
 </div>
 </section>
 <section id="mapa" aria-label="Mapa interativo">

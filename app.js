@@ -4,28 +4,108 @@ $('#networks').innerHTML=socialLinks('header')
 $('.follow .social').innerHTML=socialLinks('follow')
 $('#footerSocial').innerHTML=socialLinks('footer')
 const panel=$('#panel'),inside=$('#inside'),byId=id=>stairs.find(s=>s.id===id)
-let slide=0,cityFilter='',kind=''
+let cityFilter='',kind=''
 try{saved=JSON.parse(localStorage.ced||'[]')}catch{}
-function showSlide(delta=0){
- slide=(slide+delta+featured.length)%featured.length
- if(delta&&motion())$('#slide').animate([{opacity:.35,transform:'translateX('+delta*16+'px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})
- const s=featured[slide]
- $('#hero').dataset.escada=s.id
- $('#heroCredit').innerHTML=credito(s.hero||s.photo,true)
- $('#hero').style.backgroundImage='url(assets/'+(s.hero??s.photo)+'.webp)'
- $('#slide').innerHTML=`<div class="label">Em destaque</div><h1>${s.name.replace(/^Escadaria (da Rua |do )?/,(_,prep)=>'Escadaria'+(prep?' '+prep.trim():'')+'<br>')}</h1>${locationText(s)}
- <div class="actions">${watch(s)}<a class="secondary" href="${stairLink(s)}">${icon('book')}Ver história</a></div>`
- $('#counter').innerHTML=`${String(slide+1).padStart(2,"0")}<i style="--pct:${100*(slide+1)/featured.length}%"></i>${String(featured.length).padStart(2,"0")}`
+function initHighlights(){
+ const hero=$('#hero'),content=$('#slide'),rotation=$('#rotation')
+ const order=featured.slice()
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[order[i],order[j]]=[order[j],order[i]]
+ }
+ try{
+  if(order.length>1&&localStorage.cedOpening===order[0].id)order.push(order.shift())
+  if(!$('#home').hidden)localStorage.cedOpening=order[0].id
+ }catch{}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let slide=0,paused=reduced.matches,visible=false,hover=false,start,timer,request=0,target=0
+ const canRotate=()=>order.length>1&&!paused&&visible&&!document.hidden&&!panel.open&&!hover&&!start&&!hero.querySelector('a:focus')
+ const image=s=>'assets/'+(s.hero||s.photo)+'.webp'
+ function schedule(){
+  clearTimeout(timer)
+  content.setAttribute('aria-live',canRotate()?'off':'polite')
+  if(canRotate()){
+   const next=new Image()
+   next.src=image(order[(slide+1)%order.length])
+   timer=setTimeout(()=>advance(1,true),8000)
+  }
+ }
+ function paint(){
+  const s=order[slide]
+  hero.dataset.escada=s.id
+  $('#heroCredit').innerHTML=credito(s.hero||s.photo,true)
+  hero.style.backgroundImage='url('+image(s)+')'
+  content.innerHTML=`<div class="label">Em destaque</div><h1>${s.name.replace(/^Escadaria (da Rua |do )?/,(_,prep)=>'Escadaria'+(prep?' '+prep.trim():'')+'<br>')}</h1>${locationText(s)}
+  <div class="actions">${watch(s)}<a class="secondary" href="${stairLink(s)}">${icon('book')}Ver história</a></div>`
+  $('#counter').innerHTML=`${String(slide+1).padStart(2,"0")}<i style="--pct:${100*(slide+1)/order.length}%"></i>${String(order.length).padStart(2,"0")}`
+ }
+ async function advance(delta,automatic=false){
+  clearTimeout(timer)
+  const id=++request
+  target=(target+delta+order.length)%order.length
+  const img=new Image()
+  img.src=image(order[target])
+  try{await img.decode()}catch{
+   if(id===request){target=slide;schedule()}
+   return
+  }
+  if(id!==request)return
+  if(target===slide||(automatic&&!canRotate())){target=slide;schedule();return}
+  if(!reduced.matches){
+   const fade=content.animate([{opacity:1},{opacity:0}],{duration:170,fill:'forwards'})
+   await fade.finished
+   fade.cancel()
+   if(id!==request)return
+   if(automatic&&!canRotate()){target=slide;schedule();return}
+   // A camada anterior mantém o enquadramento e o degradê próprios da foto.
+   hero.querySelector('.previous')?.remove()
+   const old=hero.cloneNode(false)
+   old.removeAttribute('id')
+   old.setAttribute('aria-hidden','true')
+   old.classList.add('previous')
+   hero.prepend(old)
+   old.animate([{opacity:1},{opacity:0}],{duration:850,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()
+   content.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:550,delay:100,fill:'backwards',easing:'ease-out'})
+  }
+  slide=target
+  paint()
+  schedule()
+ }
+ function setPaused(value){
+  paused=value
+  rotation.innerHTML=icon(paused?'play':'pause')
+  rotation.setAttribute('aria-label',paused?'Iniciar destaques automáticos':'Pausar destaques')
+  schedule()
+ }
+ paint()
+ if(order.length<2){hero.querySelector('.controls').hidden=true;return}
+ rotation.hidden=false
+ setPaused(paused)
+ rotation.onclick=()=>setPaused(!paused)
+ reduced.onchange=e=>setPaused(e.matches)
+ $('[data-icon=left]').onclick=()=>advance(-1)
+ $('[data-icon=right]').onclick=()=>advance(1)
+ hero.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}}
+ hero.onpointerleave=()=>{hover=false;schedule()}
+ hero.onfocusin=schedule
+ hero.onfocusout=()=>queueMicrotask(schedule)
+ hero.ontouchstart=e=>{start=e.touches[0];schedule()}
+ hero.ontouchcancel=()=>{start=null;schedule()}
+ hero.ontouchend=e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY
+  start=null
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy))advance(Math.sign(dx))
+  else schedule()
+ }
+ document.addEventListener('visibilitychange',schedule)
+ new MutationObserver(schedule).observe(panel,{attributes:true,attributeFilter:['open']})
+ new IntersectionObserver(([entry])=>{
+  visible=entry.intersectionRatio>=.5
+  schedule()
+ },{threshold:.5}).observe(hero)
 }
-showSlide()
-$('[data-icon=left]').onclick=()=>showSlide(-1)
-$('[data-icon=right]').onclick=()=>showSlide(1)
-let start
-$('#hero').ontouchstart=e=>start=e.touches[0].clientX
-$('#hero').ontouchend=e=>{
- const d=start-e.changedTouches[0].clientX
- if(Math.abs(d)>65)showSlide(Math.sign(d))
-}
+initHighlights()
 document.addEventListener('error',e=>{
  if(e.target.matches?.('img')&&!e.target.src.endsWith('/marca.jpg'))e.target.src='assets/marca.jpg'
 },true)

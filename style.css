@@ -24,8 +24,8 @@ nav{display:none;position:absolute;top:100%;left:-6.18%;width:112.36%;background
 nav.shown{display:grid}
 nav a{padding:14px 0;border-top:1px solid var(--line)}
 nav a:hover,nav .current,.tools button:hover,.more,.source,#all{color:var(--rust)}
-#hero{position:relative;isolation:isolate;background:#302a22 center/cover;color:white;background-position:72% center}
-#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100d09ed 0%,#140e0788 53%,transparent 93%)}
+.heroBackdrop{position:relative;isolation:isolate;background:#302a22 center/cover;color:white;background-position:72% center}
+.heroBackdrop:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100d09ed 0%,#140e0788 53%,transparent 93%)}
 #hero .wrap{height:clamp(485px,63svh,565px);display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-bottom:20px}
 .label{display:flex;align-items:center;gap:13px;font-size:11px;text-transform:uppercase;letter-spacing:2.3px;font-weight:700}
 .label:before{content:"";width:34px;height:2px;background:#e58154}
@@ -113,8 +113,8 @@ form, #query{margin-top:20px}
  #saved{width:auto;gap:8px}
  #saved:before{content:"";height:24px;border-left:1px solid var(--line);margin-right:16px}
  #saved span{display:inline}
- #hero{background-position:center}
- #hero:before{background:linear-gradient(90deg,#0d0d09a8,#130e0b3b 46%,transparent 74%),linear-gradient(0deg,#100d0a75,transparent 42%)}
+ .heroBackdrop{background-position:center}
+ .heroBackdrop:before{background:linear-gradient(90deg,#0d0d09a8,#130e0b3b 46%,transparent 74%),linear-gradient(0deg,#100d0a75,transparent 42%)}
  #hero .wrap{height:clamp(494px,38.8vw,660px);justify-content:center;padding:0}
  .label{font-size:12px}
  h1{font-size:clamp(72px,7.1vw,120px);margin:34px 0 16px;line-height:.9}
@@ -137,7 +137,9 @@ form, #query{margin-top:20px}
 [hidden]{display:none!important}
 .brand,nav .current,#acervo h2,.intro,.next h3,.editorial h2,.solo h1{color:var(--green)}
 nav .current:after{background:var(--green)}
-#hero{transition:background-image .48s}
+.heroBackdrop.previous{position:absolute;inset:0;pointer-events:none}
+#rotation svg{width:18px;stroke-width:3}
+@media(max-width:370px){#counter{gap:7px}#counter i{width:44px}}
 #mapa{overflow:hidden;background:radial-gradient(ellipse at 80% 25%,#f7f6ea,transparent 63%),#eeede1;position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
 #mapa:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 35% 70% at 100% 66%,transparent 0px 17px,#5d765818 18px,transparent 19px 24px);mask-image:linear-gradient(90deg,transparent 38%,#000)}
 .atlasLayout{display:grid;padding:36px 0}
@@ -336,7 +338,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 .brand img{border-radius:14%}
 /* Acervo documental */
 #hero h1{font-size:clamp(41px,11.8vw,73px);max-width:100%;text-wrap:balance}
-#hero{background-position:center 54%}
+.heroBackdrop{background-position:center 54%}
 .feature h1{font-size:clamp(40px,10.3vw,90px)}
 #places{scroll-margin-top:50px}
 .editorial figure{align-self:center}
@@ -468,9 +470,9 @@ article>.photoBy{display:inline-block;margin:4px 0;font-size:12px}
 footer small a{line-height:2}
 @media(min-width:800px){#heroCredit{bottom:22px;top:auto}.featureCredit{bottom:20px;right:4%}}
 
-#hero[data-escada=amor],.feature[data-escada=amor]{background-position:50% 60%}
-#hero[data-escada=amor]:before{background:linear-gradient(0deg,#090f0df2, #0d100c85 53%, #1110)}
-@media(min-width:800px){#hero[data-escada=amor]:before{background:linear-gradient(90deg,#12160fe0,#09100e42 70%,#14151011),linear-gradient(0deg,#13151062,transparent 40%)}}
+.heroBackdrop[data-escada=amor],.feature[data-escada=amor]{background-position:50% 60%}
+.heroBackdrop[data-escada=amor]:before{background:linear-gradient(0deg,#090f0df2, #0d100c85 53%, #1110)}
+@media(min-width:800px){.heroBackdrop[data-escada=amor]:before{background:linear-gradient(90deg,#12160fe0,#09100e42 70%,#14151011),linear-gradient(0deg,#13151062,transparent 40%)}}
 
 /* Cada publicação tem um link direto dentro do seu grupo. */
 .videoGroup{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -489,8 +491,8 @@ footer small a{line-height:2}
 .archiveLink{display:grid;gap:5px;background:#c35c3110;padding:16px;border-left:3px solid var(--rust);font:14px/1.5 DM;margin:18px 0}
 .archiveLink strong{color:var(--rust)}
 .archiveLink:hover strong{text-decoration:underline}
-#hero[data-escada=camerino],.feature[data-escada=camerino]{background-position:center 84%}
-#hero[data-escada=camerino]{background-size:max(100%,clamp(465px,64svh,655px)) auto}
+.heroBackdrop[data-escada=camerino],.feature[data-escada=camerino]{background-position:center 84%}
+.heroBackdrop[data-escada=camerino]{background-size:max(100%,clamp(465px,64svh,655px)) auto}
 .feature[data-escada=camerino]{background-size:cover,cover,max(100%,clamp(465px,64svh,655px)) auto}
 img[data-cover=camerino]{object-position:center 83%}
 @media(min-width:800px){.walkPhotos>div:has(figure:nth-child(3)){grid-template-columns:repeat(3,1fr)}}
@@ -501,19 +503,19 @@ img[data-cover=camerino]{object-position:center 83%}
 #text .expand img[src*="acervo/"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Preserva o retrato da subida e mantém o vão central na capa panorâmica. */
-#hero[data-escada=ricaldone],.feature[data-escada=ricaldone],img[data-cover=ricaldone]{
+.heroBackdrop[data-escada=ricaldone],.feature[data-escada=ricaldone],img[data-cover=ricaldone]{
  background-position:center 49%;object-position:center 54%
 }
-#hero[data-escada=viaduto],.feature[data-escada=viaduto],img[data-cover=viaduto]{
+.heroBackdrop[data-escada=viaduto],.feature[data-escada=viaduto],img[data-cover=viaduto]{
  background-position:43% 28%;object-position:43% 32%
 }
 @media(min-width:700px){
- #hero[data-escada=ricaldone],.feature[data-escada=ricaldone]{
+ .heroBackdrop[data-escada=ricaldone],.feature[data-escada=ricaldone]{
   --retrato:min(52vw,640px);
   background-color:#15392f;background-repeat:no-repeat;
   background-position:right 50%;background-size:var(--retrato) auto
  }
- #hero[data-escada=ricaldone]:before{
+ .heroBackdrop[data-escada=ricaldone]:before{
   background:linear-gradient(to left,transparent calc(var(--retrato) * .69),#15392f var(--retrato)),linear-gradient(0deg,#0a201b80,transparent 35%)
  }
  .feature[data-escada=ricaldone]{
@@ -523,12 +525,12 @@ img[data-cover=camerino]{object-position:center 83%}
  :is(#hero,.feature)[data-escada=ricaldone] h1{max-width:47vw;font-size:clamp(49px,6.1vw,98px)}
 }
 @media(max-width:699px){
- #hero[data-escada=viaduto],.feature[data-escada=viaduto]{
+ .heroBackdrop[data-escada=viaduto],.feature[data-escada=viaduto]{
   --panorama:min(142vw,720px);
   --sombra:linear-gradient(0deg,#132f28 1%,#132f28bb 24%,transparent 68%,#10151044);
   background-color:#132f28;background-repeat:no-repeat;background-position:43% top;background-size:var(--panorama) auto
  }
- #hero[data-escada=viaduto]:before{background:var(--sombra) top center / 100% calc(var(--panorama) * .666) no-repeat}
+ .heroBackdrop[data-escada=viaduto]:before{background:var(--sombra) top center / 100% calc(var(--panorama) * .666) no-repeat}
  .feature[data-escada=viaduto]{
   background-image:var(--sombra),var(--image);
   background-size:100% calc(var(--panorama) * .666),var(--panorama) auto
