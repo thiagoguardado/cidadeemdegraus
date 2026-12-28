@@ -3,18 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore as escadarias do Brasil no mapa, acompanhe as caminhadas em vídeo e conheça as histórias por trás dos degraus.">
-<title>Cidade em Degraus</title>
+<base href="./">
+<title>Cidade em Degraus | Escadarias do Brasil em vídeos e fotos</title>
+<meta name="description" content="Explore o mapa de escadarias do Brasil. Conheça a história das escadas de Porto Alegre e da Serra Gaúcha com fotos antigas e caminhadas em vídeo.">
 <link rel="canonical" href="https://thiagoguardado.github.io/cidadeemdegraus/">
+<meta property="og:site_name" content="Cidade em Degraus">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Cidade em Degraus | Escadarias do Brasil em vídeos e fotos">
+<meta property="og:description" content="Explore o mapa de escadarias do Brasil. Conheça a história das escadas de Porto Alegre e da Serra Gaúcha com fotos antigas e caminhadas em vídeo.">
+<meta property="og:url" content="https://thiagoguardado.github.io/cidadeemdegraus/">
+<meta property="og:image" content="https://thiagoguardado.github.io/cidadeemdegraus/assets/historia/amor.webp">
+<meta property="og:image:alt" content="Escadaria do Amor">
+<meta property="og:type" content="website">
+<script id="schema" type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Cidade em Degraus | Escadarias do Brasil em vídeos e fotos","url":"https://thiagoguardado.github.io/cidadeemdegraus/","description":"Explore o mapa de escadarias do Brasil. Conheça a história das escadas de Porto Alegre e da Serra Gaúcha com fotos antigas e caminhadas em vídeo.","image":"https://thiagoguardado.github.io/cidadeemdegraus/assets/historia/amor.webp","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Cidade em Degraus","url":"https://thiagoguardado.github.io/cidadeemdegraus/","inLanguage":"pt-BR"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Escadaria da Rua Camerino","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/camerino/"},{"@type":"ListItem","position":2,"name":"Escadaria 24 de Maio","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/24-de-maio/"},{"@type":"ListItem","position":3,"name":"Escadaria do Ricaldone","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/ricaldone/"},{"@type":"ListItem","position":4,"name":"Escadaria do Amor","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/amor/"},{"@type":"ListItem","position":5,"name":"Escadaria Pôr do Sol","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/por-do-sol/"},{"@type":"ListItem","position":6,"name":"Escadaria da Esperança","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/esperanca/"},{"@type":"ListItem","position":7,"name":"Escadaria João Alfredo Kalfelz","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/kalfelz/"},{"@type":"ListItem","position":8,"name":"Escadaria da Ponte Metálica","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/ponte/"},{"@type":"ListItem","position":9,"name":"Escadas da Vinícola Miolo","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/miolo/"},{"@type":"ListItem","position":10,"name":"Escadas da Praça Centenário","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/centenario/"},{"@type":"ListItem","position":11,"name":"Escadaria Getúlio Vargas","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/getulio/"},{"@type":"ListItem","position":12,"name":"Viaduto Otávio Rocha","url":"https://thiagoguardado.github.io/cidadeemdegraus/escadas/viaduto/"}]}}</script>
+<link rel="preload" as="image" href="assets/historia/amor.webp">
 <link rel="icon" href="assets/marca.jpg">
 <link rel="stylesheet" href="style.css?v=7e9a685ba047">
 <script defer src="acervo.js?v=43313aa05710"></script>
 <script defer src="publicacoes.js?v=34cba6dd5c3b"></script>
 <script defer src="integrar.js?v=3d02985c82f4"></script>
 <script defer src="globe.js?v=f8b7944938c6"></script>
-<script defer src="app.js?v=3d60b1c142db"></script>
+<script defer src="render.js?v=202f6cdde778"></script>
+<script defer src="app.js?v=2711a5980782"></script>
 <script defer src="config.js?v=c9b644436e3e"></script>
 <script defer src="comunidade.js?v=9a87beab5821"></script>
+<noscript><style>
+#mapa,.tools,.controls,.jump,.options,.follow,#comunidade,button:not(.expand),a[href="#projeto"],a[href="#creditos"],a[href="#mapa"],.expand span{display:none!important}
+.expand{cursor:default}
+</style></noscript>
 </head>
 <body id="inicio">
 <header class="wrap">
@@ -28,10 +45,10 @@
 </div>
 </header>
 <main id="home">
-<section id="hero" aria-label="Escadarias em destaque">
+<section id="hero" style="background-image:url(assets/historia/amor.webp)" data-escada="amor" aria-label="Escadarias em destaque">
 <div class="wrap">
-<div id="slide" aria-live="polite"></div>
-<div id="heroCredit"></div><div class="controls"><span id="counter"></span><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
+<div id="slide" aria-live="polite"><h1>Escadarias do Brasil</h1><p>Explore o mapa de escadarias do Brasil. Conheça a história das escadas de Porto Alegre e da Serra Gaúcha com fotos antigas e caminhadas em vídeo.</p></div>
+<div id="heroCredit"><a class="photoBy" href="https://bancodeimagens.portoalegre.rs.gov.br/imagem/21616" target="_blank" rel="noopener noreferrer">Maria Ana Krack / PMPA ↗</a></div><div class="controls"><span id="counter"></span><button data-icon="left" aria-label="Destaque anterior"></button><button data-icon="right" aria-label="Próximo destaque"></button></div>
 </div>
 </section>
 <section id="mapa" aria-label="Mapa interativo">
@@ -56,7 +73,43 @@
 </div>
 </div>
 <div id="active"></div>
-<div id="results"></div>
+<div id="results"><div class="cards"><article><a href="escadas/camerino/">
+ <div class="thumb"><img data-cover="camerino" loading="lazy" src="assets/camerino.webp" alt="Escadaria da Rua Camerino, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria da Rua Camerino</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a>
+ <button class="save" data-save="camerino" aria-pressed="false" aria-label="Salvar Escadaria da Rua Camerino"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria da Rua Camerino" data-video="camerino"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/24-de-maio/">
+ <div class="thumb"><img data-cover="24-de-maio" loading="lazy" src="assets/maio.webp" alt="Escadaria 24 de Maio, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria 24 de Maio</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a>
+ <button class="save" data-save="24-de-maio" aria-pressed="false" aria-label="Salvar Escadaria 24 de Maio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria 24 de Maio" data-video="24-de-maio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/ricaldone/">
+ <div class="thumb"><img data-cover="ricaldone" loading="lazy" src="assets/ricaldone-subida.webp" alt="Escadaria do Ricaldone, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria do Ricaldone</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a>
+ <button class="save" data-save="ricaldone" aria-pressed="false" aria-label="Salvar Escadaria do Ricaldone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria do Ricaldone" data-video="ricaldone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/amor/">
+ <div class="thumb"><img data-cover="amor" loading="lazy" src="assets/historia/amor.webp" alt="Escadaria do Amor, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria do Amor</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a><a class="photoBy" href="https://bancodeimagens.portoalegre.rs.gov.br/imagem/21616" target="_blank" rel="noopener noreferrer">Maria Ana Krack / PMPA ↗</a>
+ <button class="save" data-save="amor" aria-pressed="false" aria-label="Salvar Escadaria do Amor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria do Amor" data-video="amor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/por-do-sol/">
+ <div class="thumb"><img data-cover="por-do-sol" loading="lazy" src="assets/historia/sol.webp" alt="Escadaria Pôr do Sol, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria Pôr do Sol</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a><a class="photoBy" href="https://bancodeimagens.portoalegre.rs.gov.br/imagem/92041" target="_blank" rel="noopener noreferrer">Pedro Piegas / PMPA ↗</a>
+ <button class="save" data-save="por-do-sol" aria-pressed="false" aria-label="Salvar Escadaria Pôr do Sol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria Pôr do Sol" data-video="por-do-sol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/esperanca/">
+ <div class="thumb"><img data-cover="esperanca" loading="lazy" src="assets/esperanca.webp" alt="Escadaria da Esperança, Nova Petrópolis" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria da Esperança</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Nova Petrópolis, RS</span></a>
+ <button class="save" data-save="esperanca" aria-pressed="false" aria-label="Salvar Escadaria da Esperança"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria da Esperança" data-video="esperanca"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/kalfelz/">
+ <div class="thumb"><img data-cover="kalfelz" loading="lazy" src="assets/kalfelz.webp" alt="Escadaria João Alfredo Kalfelz, Novo Hamburgo" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria João Alfredo Kalfelz</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Novo Hamburgo, RS</span></a>
+ <button class="save" data-save="kalfelz" aria-pressed="false" aria-label="Salvar Escadaria João Alfredo Kalfelz"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria João Alfredo Kalfelz" data-video="kalfelz"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/ponte/">
+ <div class="thumb"><img data-cover="ponte" loading="lazy" src="assets/ponte.webp" alt="Escadaria da Ponte Metálica, Santa Tereza" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria da Ponte Metálica</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Santa Tereza, RS</span></a>
+ <button class="save" data-save="ponte" aria-pressed="false" aria-label="Salvar Escadaria da Ponte Metálica"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria da Ponte Metálica" data-video="ponte"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/miolo/">
+ <div class="thumb"><img data-cover="miolo" loading="lazy" src="assets/miolo.webp" alt="Escadas da Vinícola Miolo, Bento Gonçalves" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadas da Vinícola Miolo</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Bento Gonçalves, RS</span></a>
+ <button class="save" data-save="miolo" aria-pressed="false" aria-label="Salvar Escadas da Vinícola Miolo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadas da Vinícola Miolo" data-video="miolo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/centenario/">
+ <div class="thumb"><img data-cover="centenario" loading="lazy" src="assets/centenario.webp" alt="Escadas da Praça Centenário, Bento Gonçalves" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadas da Praça Centenário</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Bento Gonçalves, RS</span></a>
+ <button class="save" data-save="centenario" aria-pressed="false" aria-label="Salvar Escadas da Praça Centenário"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadas da Praça Centenário" data-video="centenario"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/getulio/">
+ <div class="thumb"><img data-cover="getulio" loading="lazy" src="assets/getulio.webp" alt="Escadaria Getúlio Vargas, Bento Gonçalves" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Escadaria Getúlio Vargas</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Bento Gonçalves, RS</span></a>
+ <button class="save" data-save="getulio" aria-pressed="false" aria-label="Salvar Escadaria Getúlio Vargas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Escadaria Getúlio Vargas" data-video="getulio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article><article><a href="escadas/viaduto/">
+ <div class="thumb"><img data-cover="viaduto" loading="lazy" src="assets/historia/viaduto-arcadas.webp" alt="Viaduto Otávio Rocha, Porto Alegre" referrerpolicy="no-referrer"><span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15" fill="none"/></svg>Com história</span></div>
+ <h3>Viaduto Otávio Rocha</h3><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none"/></svg>Porto Alegre, RS</span></a><a class="photoBy" href="https://bancodeimagens.portoalegre.rs.gov.br/imagem/174560" target="_blank" rel="noopener noreferrer">Alex Rocha / PMPA ↗</a>
+ <button class="save" data-save="viaduto" aria-pressed="false" aria-label="Salvar Viaduto Otávio Rocha"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none"/></svg></button><button class="play" aria-label="Vídeos de Viaduto Otávio Rocha" data-video="viaduto"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button></article></div></div>
 </section>
 <section id="comunidade"><div class="wrap invite">
 <div class="arch"><img src="assets/maio.webp" alt="Escadaria 24 de Maio com os degraus coloridos em Porto Alegre" loading="lazy"></div>
