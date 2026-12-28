@@ -100,8 +100,9 @@ function playHere(){
  frame.className='youtube'
  frame.allow='autoplay; fullscreen; picture-in-picture'
  frame.allowFullscreen=true
- frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1'
+ frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1'+metrics.playerOptions()
  poster.replaceWith(frame)
+ metrics.player(frame,videoId)
 }
 $('#filter').onclick=()=>{
  openPanel(`<h2>Filtros</h2><form><label>Cidade<select id="uf"><option value="">Todas as cidades</option>${[...new Set(stairs.map(s=>s.city).filter(Boolean))].sort().map(u=>'<option>'+u+'</option>').join('')}</select></label>
@@ -183,6 +184,7 @@ function route(initial=false){
    for(const [key,value] of Object.entries(meta.social))$('meta[property="og:'+key+'"]').content=value
    $('#schema').textContent=JSON.stringify(meta.schema)
   }else document.title=s?s.name+' • Cidade em Degraus':'Cidade em Degraus'
+  metrics.page(s)
   home.hidden=!!s;detail.hidden=!s
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash===(s?'#acervo':hash)))
   if(s){

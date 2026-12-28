@@ -537,3 +537,13 @@ img[data-cover=camerino]{object-position:center 83%}
 @media(min-width:700px){
  :is(#hero,.feature)[data-escada=viaduto] h1{max-width:5.4em;font-size:clamp(50px,6vw,96px)}
 }
+
+#privacy{display:inline;text-decoration:underline;text-underline-offset:3px;line-height:2}
+#consent{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:4vw;width:min(92vw,450px);background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 42px #121d1940;padding:20px;z-index:10;font:400 14px/1.45 DM;max-height:80dvh;overflow:auto}
+#consent h2{font-size:28px;color:var(--green)}
+#consent p{margin:9px 0}
+#consent summary,#consent a{cursor:pointer;color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+#consent summary{padding:5px 0}
+#consent>div{display:flex;gap:12px;margin-top:14px}
+#consent button{flex:1;border-radius:25px;min-height:44px;font-weight:600;color:var(--green);border:1px solid var(--green)}
+#consent button:is(:hover,:focus-visible){background:var(--green);color:white}

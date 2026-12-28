@@ -21,6 +21,7 @@ function buildGlobe(){
  function select(i,fromMap=false){
   selection=i
   const s=places[i]?.[0]
+  if(s)metrics.event('map_city',{map_city:s.city,region:s.uf,placement:fromMap?'globe':'list'})
   $('#places').innerHTML=s?
    `<button class="backCities">${icon('left')}Todas as cidades</button><h3>${s.city}, ${s.uf}</h3>${rows(places[i])}`:
    places.map(([s,...others],i)=>`<button class="city" data-place="${i}">${cover(s)}<span>${s.city}<small>${s.uf}</small></span><em>${others.length+1} ${others.length?'escadarias':'escadaria'}</em>${icon('right')}</button>`).join('')

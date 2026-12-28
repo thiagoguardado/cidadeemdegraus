@@ -2,6 +2,7 @@ const suggestButton=document.querySelector('#suggest')
 const states='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')
 let draft={}
 function suggestion(){
+ metrics.event('suggestion_open')
  const url=window.cedInbox
  openPanel(`<div class="label">Comunidade</div><h2>Indique uma escada</h2>
  <p>Qual passagem da sua cidade merece uma caminhada?</p>
@@ -27,6 +28,7 @@ function suggestion(){
    const message=[data.stair,data.city+' – '+data.uf,data.place,data.why].filter(Boolean).join('\n')
    try{
     await navigator.clipboard.writeText(message)
+    metrics.event('suggestion_copy')
     out.textContent='Texto copiado. Cole na conversa com '
    }catch{
     const box=document.createElement('textarea')
@@ -60,6 +62,7 @@ function suggestion(){
    const response=await fetch(url,{method:'POST',body:JSON.stringify(data),
     headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'same-origin',signal:AbortSignal.timeout(20000)})
    if(!response.ok||!(await response.json()).ok)throw Error()
+   metrics.event('suggestion_sent')
    draft={}
    if(!form.isConnected)return
    openPanel(`<div class="label">Comunidade</div><h2>Indicação recebida</h2><p>Obrigado por mostrar esse caminho. A equipe vai avaliar a escadaria para uma próxima caminhada.</p><button class="cta" id="done">Voltar ao site</button>`,'suggestion')
