@@ -492,9 +492,35 @@ footer small a{line-height:2}
 .archiveLink{display:grid;gap:5px;background:#c35c3110;padding:16px;border-left:3px solid var(--rust);font:14px/1.5 DM;margin:18px 0}
 .archiveLink strong{color:var(--rust)}
 .archiveLink:hover strong{text-decoration:underline}
-.heroBackdrop[data-escada=camerino],.feature[data-escada=camerino]{background-position:center 84%}
-.heroBackdrop[data-escada=camerino]{background-size:max(100%,clamp(465px,64svh,655px)) auto}
-.feature[data-escada=camerino]{background-size:cover,cover,max(100%,clamp(465px,64svh,655px)) auto}
+/* O quadro vertical da Camerino tem legendas nos primeiros 392 de 960 px.
+   A subida começa logo abaixo delas. Preserve o ponto de fuga na capa. */
+.heroBackdrop[data-escada=camerino],.feature[data-escada=camerino]{
+ --foto:100vw;
+ --topo:calc(-.74 * var(--foto));
+ --sombra:linear-gradient(to bottom,transparent 12%,#0b241d88 45%,#0c2822 min(100%,var(--foto)));
+ background-color:#0c2822;background-repeat:no-repeat;
+ background-position:center top var(--topo);background-size:var(--foto) auto
+}
+.heroBackdrop[data-escada=camerino]:before{background:var(--sombra)}
+.feature[data-escada=camerino]{
+ background-image:var(--sombra),var(--image);
+ background-position:center,center top var(--topo);background-size:cover,var(--foto) auto
+}
+@media(min-width:800px){
+ .heroBackdrop[data-escada=camerino],.feature[data-escada=camerino]{
+  --foto:clamp(540px,56vw,770px);
+  --sombra:linear-gradient(to left,transparent calc(var(--foto)*.66),#0c2822 var(--foto)),linear-gradient(to bottom,transparent 70%,#0c2822 var(--foto));
+  background-position:right top var(--topo)
+ }
+ .feature[data-escada=camerino]{
+  background-position:center,center,right top var(--topo);background-size:cover,cover,var(--foto) auto
+ }
+ :is(#hero,.feature)[data-escada=camerino] h1{max-width:46vw;font-size:clamp(48px,5.6vw,94px)}
+}
+@media(max-width:799px){
+ :is(#hero,.feature)[data-escada=camerino] h1{font-size:clamp(34px,9vw,54px);margin:14px 0 8px}
+ :is(#hero,.feature)[data-escada=camerino] .actions{margin-top:16px}
+}
 img[data-cover=camerino]{object-position:center 83%}
 @media(min-width:800px){.walkPhotos>div:has(figure:nth-child(3)){grid-template-columns:repeat(3,1fr)}}
 .walkPhotos h2{margin-bottom:24px}
