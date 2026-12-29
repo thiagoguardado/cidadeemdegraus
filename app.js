@@ -261,6 +261,7 @@ function route(initial=false){
    document.title=meta.title
    $('link[rel=canonical]').href=meta.url
    $('meta[name=description]').content=meta.description
+   $('meta[name="twitter:card"]').content=meta.card
    for(const [key,value] of Object.entries(meta.social))$('meta[property="og:'+key+'"]').content=value
    $('#schema').textContent=JSON.stringify(meta.schema)
   }else document.title=s?s.name+' • Cidade em Degraus':'Cidade em Degraus'

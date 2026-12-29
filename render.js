@@ -186,9 +186,13 @@ function metadata(s){
  const title=s?[s.name,place].filter(Boolean).join(' em ')+' | Cidade em Degraus':'Cidade em Degraus | Escadarias em vídeos e fotos'
  const description=s?summaries[s.id]||('Conheça '+s.name+(place?' em '+place:'')+'. Veja os vídeos do Cidade em Degraus e explore outras escadarias no mapa.'):'Explore as escadarias no mapa, acompanhe as caminhadas em vídeo e conheça a história dos lugares por meio de fotos antigas.'
  const url=siteURL+(s?stairLink(s):'')
- const coverStair=s||featured[0]
- const image=siteURL+(coverStair?.photo?picture(coverStair):'assets/marca.jpg')
- const social={title,description,url,image,'image:alt':coverStair?.photo?coverStair.name:'Cidade em Degraus',type:s?.story?'article':'website'}
+ const image=siteURL+(s?.photo?picture(s):'assets/marca.jpg')
+ const card=s?.photo?'summary_large_image':'summary'
+ const social={
+  title:s?title:'Cidade em Degraus',
+  description:s?description:'Explore o mapa e descubra as histórias das escadarias em vídeos e fotos.',
+  url,image,'image:alt':s?.photo?s.name:'Logotipo do Cidade em Degraus',type:s?.story?'article':'website'
+ }
  const project={'@type':'WebSite',name:'Cidade em Degraus',url:siteURL,inLanguage:'pt-BR'}
  const schema={'@context':'https://schema.org','@type':s?(s.story?'Article':'WebPage'):'CollectionPage',
   name:title,url,description,image,inLanguage:'pt-BR',isPartOf:project}
@@ -208,5 +212,5 @@ function metadata(s){
    '@type':'MediaObject',name:v.label+' · '+s.name,url:v.href
   }))
  }
- return {title,description,url,social,schema}
+ return {title,description,url,social,schema,card}
 }
