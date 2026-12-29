@@ -9,7 +9,7 @@ function buildGlobe(){
   offsets[city]=[i%2?1:-1,[-.61,-.61,.62,.62,-.02][i%5]]
  })
  const rad=Math.PI/180,clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
- let lon=-51,lat=-25,zoom=1,texture,width,height,frame,drag,selection=-1
+ let lon=-51,lat=-25,zoom=1,texture,width,height,frame,selection=-1
  const anchors=places.map(([s],i)=>{
   const b=document.createElement('button')
   b.className='cityName'
@@ -93,19 +93,53 @@ function buildGlobe(){
  controls[0].onclick=()=>focus(lon,lat,Math.min(zoom*1.55,4))
  controls[1].onclick=()=>focus(lon,lat,Math.max(1,zoom/1.55))
  controls[2].onclick=()=>select(-1)
- canvas.onpointerdown=e=>{
+ // O globo, os pontos e os nomes das cidades compartilham os gestos.
+ const pointers=new Map()
+ let origin,moved=false
+ function gesture(){
+  const [a,b=a]=pointers.values()
+  return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,
+   distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+ }
+ function baseline(){
+  const rect=sphere.getBoundingClientRect()
+  origin={...gesture(),lon,lat,zoom,cx:rect.left+rect.width/2,cy:rect.top+rect.height/2,width:rect.width}
+ }
+ sphere.onpointerdown=e=>{
+  if(e.button!==0||sphere.classList.contains('offline'))return
   cancelAnimationFrame(frame)
-  canvas.setPointerCapture(e.pointerId)
-  drag=[e.clientX,e.clientY,lon,lat]
+  pointers.set(e.pointerId,e)
+  moved=pointers.size>1
+  baseline()
+  if(moved)for(const id of pointers.keys())sphere.setPointerCapture(id)
  }
- canvas.onpointermove=e=>{
-  if(!drag)return
-  const scale=135/(sphere.clientWidth*zoom)
-  lon=drag[2]+(drag[0]-e.clientX)*scale
-  lat=clamp(drag[3]+(e.clientY-drag[1])*scale,-88,88)
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>draw(true))
+ sphere.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return
+  pointers.set(e.pointerId,e)
+  const g=gesture()
+  if(!moved&&Math.hypot(g.x-origin.x,g.y-origin.y)<5)return
+  if(!moved)sphere.setPointerCapture(e.pointerId)
+  moved=true
+  if(origin.distance)zoom=clamp(origin.zoom*g.distance/origin.distance,1,4)
+  // Compensa o deslocamento do centro da pinça ao mudar a escala.
+  const scale=135/origin.width
+  const dx=(origin.x-origin.cx)/origin.zoom-(g.x-origin.cx)/zoom
+  const dy=(origin.y-origin.cy)/origin.zoom-(g.y-origin.cy)/zoom
+  lon=origin.lon+dx*scale
+  lat=clamp(origin.lat-dy*scale,-88,88)
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(()=>draw(true))
  }
- canvas.onlostpointercapture=()=>{drag=null;cancelAnimationFrame(frame);draw()}
+ function release(e){
+  if(!pointers.delete(e.pointerId))return
+  if(pointers.size){baseline();return}
+  if(moved){cancelAnimationFrame(frame);draw()}
+ }
+ sphere.onpointerup=sphere.onpointercancel=release
+ sphere.onlostpointercapture=e=>{if(e.target===sphere)release(e)}
+ sphere.addEventListener('click',e=>{
+  if(moved&&e.detail){e.preventDefault();e.stopPropagation()}
+ },true)
  canvas.onkeydown=e=>{
   if(!e.key.startsWith('Arrow'))return
   e.preventDefault()
