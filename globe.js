@@ -9,7 +9,8 @@ function buildGlobe(){
   offsets[city]=[i%2?1:-1,[-.61,-.61,.62,.62,-.02][i%5]]
  })
  const rad=Math.PI/180,clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
- let lon=-51,lat=-25,zoom=1,texture,width,height,frame,selection=-1
+ const maxZoom=24,homeLon=-51.3,homeLat=-29.6
+ let lon=homeLon,lat=homeLat,zoom=1,texture,width,height,frame,selection=-1
  const anchors=places.map(([s],i)=>{
   const b=document.createElement('button')
   b.className='cityName'
@@ -28,8 +29,8 @@ function buildGlobe(){
   document.querySelectorAll('.city').forEach(b=>b.onclick=()=>select(+b.dataset.place))
   if(s) $('.backCities').onclick=()=>select(-1)
   anchors.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-  if(s)focus(s.xy[0],s.xy[1],2.4)
-  else focus(-51,-25,1)
+  if(s)focus(s.xy[0],s.xy[1],Math.max(2.4,zoom))
+  else focus(homeLon,homeLat,1)
   if(fromMap&&matchMedia('(max-width:799px)').matches)$('#places').scrollIntoView({block:'start',behavior:motion()?'smooth':'instant'})
  }
  function markers(){
@@ -69,9 +70,17 @@ function buildGlobe(){
     if(q<=0)continue
     let z=Math.sqrt(q),u=shift+Math.atan2(x,z*c-y*s)/(2*Math.PI)
     let v=.5-Math.asin(clamp(y*c+z*s,-1,1))/Math.PI
-    let pos=(Math.min(height-1,Math.floor(v*height))*width+Math.floor((u-Math.floor(u))*width))*4
+    // Interpolação bilinear para suavizar os pixels do relevo ao ampliar.
+    const tx=(u-Math.floor(u))*width,ty=Math.min(height-1,v*height)
+    const ix=Math.floor(tx),iy=Math.floor(ty),fx=tx-ix,fy=ty-iy
+    const pos=(iy*width+ix)*4,right=ix+1===width?pos-ix*4:pos+4
+    const row=iy+1===height?0:width*4
     let k=(j*n+i)*4,light=.52+.52*z-.21*x+.19*y,edge=(1-z)**4*26
-    for(let m=0;m<3;m++)out[k+m]=texture[pos+m]*light+edge
+    for(let m=0;m<3;m++){
+     const top=texture[pos+m]*(1-fx)+texture[right+m]*fx
+     const bottom=texture[pos+row+m]*(1-fx)+texture[right+row+m]*fx
+     out[k+m]=(top*(1-fy)+bottom*fy)*light+edge
+    }
     out[k+3]=Math.min(255,q*r*150)
    }
   }
@@ -90,7 +99,7 @@ function buildGlobe(){
   frame=requestAnimationFrame(step)
  }
  const controls=$('#zoom').children
- controls[0].onclick=()=>focus(lon,lat,Math.min(zoom*1.55,4))
+ controls[0].onclick=()=>focus(lon,lat,Math.min(zoom*1.55,maxZoom))
  controls[1].onclick=()=>focus(lon,lat,Math.max(1,zoom/1.55))
  controls[2].onclick=()=>select(-1)
  // O globo, os pontos e os nomes das cidades compartilham os gestos.
@@ -120,7 +129,7 @@ function buildGlobe(){
   if(!moved&&Math.hypot(g.x-origin.x,g.y-origin.y)<5)return
   if(!moved)sphere.setPointerCapture(e.pointerId)
   moved=true
-  if(origin.distance)zoom=clamp(origin.zoom*g.distance/origin.distance,1,4)
+  if(origin.distance)zoom=clamp(origin.zoom*g.distance/origin.distance,1,maxZoom)
   // Compensa o deslocamento do centro da pinça ao mudar a escala.
   const scale=135/origin.width
   const dx=(origin.x-origin.cx)/origin.zoom-(g.x-origin.cx)/zoom
@@ -143,7 +152,7 @@ function buildGlobe(){
  canvas.onkeydown=e=>{
   if(!e.key.startsWith('Arrow'))return
   e.preventDefault()
-  focus(lon+({ArrowLeft:-12,ArrowRight:12}[e.key]||0),clamp(lat+({ArrowUp:10,ArrowDown:-10}[e.key]||0),-88,88),zoom)
+  focus(lon+({ArrowLeft:-12,ArrowRight:12}[e.key]||0)/zoom,clamp(lat+({ArrowUp:10,ArrowDown:-10}[e.key]||0)/zoom,-88,88),zoom)
  }
  select(-1)
  new ResizeObserver(()=>draw()).observe(sphere)
