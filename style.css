@@ -469,6 +469,9 @@ article>.photoBy{display:inline-block;margin:4px 0;font-size:12px}
 .credits a{font-size:15px}
 .photoView a{color:inherit}
 footer small a{line-height:2}
+footer .support{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
+footer .support svg{flex:none;color:var(--rust)}
+footer .support:is(:hover,:focus-visible){color:var(--rust);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:800px){#heroCredit{bottom:22px;top:auto}.featureCredit{bottom:20px;right:4%}}
 
 .heroBackdrop[data-escada=amor],.feature[data-escada=amor]{background-position:50% 60%}
