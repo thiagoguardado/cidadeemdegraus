@@ -1,7 +1,7 @@
 // Preferência exclusiva do Cidade em Degraus. Recusas anteriores continuam válidas.
 ;(()=>{
  const key='ced.analytics.cloudflare.v1',legacy='ced.analytics.v1'
- const privacy=document.querySelector('#privacy'),banner=document.querySelector('#consent')
+ const privacy=document.querySelector('#privacy'),section=document.querySelector('#consent')
  const blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'
  const live=location.href.startsWith(siteURL)
  let loaded=false
@@ -16,16 +16,16 @@
   return read(key)??(read(legacy)===false?false:null)
  }
  function show(open){
-  banner.hidden=!open
+  section.hidden=!open
   privacy.setAttribute('aria-expanded',String(open))
-  const status=banner.querySelector('#preference')
-  status.hidden=!blocked&&choice===null
+  const status=section.querySelector('#preference')
+  status.hidden=false
   status.textContent=blocked?'Seu navegador bloqueia as estatísticas.':
    choice?'Estatísticas ativadas.':'Estatísticas desativadas.'
  }
  function apply(allow){
   choice=allow
-  show(!blocked&&allow===null)
+  show(!section.hidden)
   if(!live||blocked)return
   if(!allow){
    // Descarrega o módulo e seus observadores de navegação ao revogar.
@@ -49,8 +49,11 @@
   apply(allow)
  }
  let choice=preference()
- privacy.onclick=()=>{show(banner.hidden);if(!banner.hidden)banner.focus()}
- const accept=banner.querySelector('#accept'),decline=banner.querySelector('#decline')
+ privacy.onclick=()=>{
+  show(section.hidden)
+  if(!section.hidden){section.focus();section.scrollIntoView({block:'nearest'})}
+ }
+ const accept=section.querySelector('#accept'),decline=section.querySelector('#decline')
  accept.hidden=blocked
  if(blocked)decline.textContent='Fechar'
  accept.onclick=()=>choose(true)
@@ -58,5 +61,6 @@
  window.addEventListener('storage',e=>{
   if(e.key===key||e.key===null)apply(preference())
  })
+ show(false)
  apply(choice)
 })()
