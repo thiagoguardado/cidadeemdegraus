@@ -289,5 +289,29 @@ window.publicacoes = [
     "xy": null,
     "duration": "5:36",
     "published": 0
+  },
+  {
+    "platform": "tiktok",
+    "id": "7720347559713115399",
+    "name": "Escadaria do Ricaldone",
+    "city": "Porto Alegre",
+    "uf": "RS",
+    "xy": [
+      -51.206,
+      -30.032
+    ],
+    "kind": "story",
+    "duration": "",
+    "published": 1797533491
+  },
+  {
+    "platform": "short",
+    "id": "1jpI19X6tto",
+    "name": "Escadaria do Ricaldone",
+    "city": "",
+    "uf": "",
+    "xy": null,
+    "duration": "",
+    "published": 0
   }
 ];
