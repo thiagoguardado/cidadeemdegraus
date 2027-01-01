@@ -27,5 +27,66 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "description": "Descubra escadarias no mapa, assista às caminhadas e conheça as histórias por trás dos degraus.",
+  "categories": [
+    "travel",
+    "education"
+  ],
+  "screenshots": [
+    {
+      "src": "assets/pwa-inicio.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Escadaria em destaque e caminhada em vídeo"
+    },
+    {
+      "src": "assets/pwa-mapa.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Mapa interativo com escadarias por cidade"
+    },
+    {
+      "src": "assets/pwa-acervo.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Acervo de escadarias com fotos e histórias"
+    },
+    {
+      "src": "assets/pwa-desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Destaques e mapa no computador"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explorar mapa",
+      "url": "./#mapa",
+      "icons": [
+        {
+          "src": "assets/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Acervo de escadarias",
+      "url": "./#acervo",
+      "icons": [
+        {
+          "src": "assets/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
   ]
 }
