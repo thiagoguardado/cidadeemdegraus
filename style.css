@@ -70,7 +70,6 @@ article .save{right:13px;top:12px;width:37px;height:37px;border:0}
 h3{font-size:27px;letter-spacing:-.025em;margin:19px 0 8px}
 footer{padding:30px 0;border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
 small{color:var(--muted);display:block;font-size:13px}
-footer small{order:2}
 dialog{width:min(92%,540px);padding:0;color:inherit;background:var(--paper);border:0;border-radius:18px;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#110d08ad;backdrop-filter:blur(5px)}
 #close{position:sticky;top:12px;float:right;margin:12px 12px -54px 0;background:var(--paper);z-index:2}
@@ -99,7 +98,6 @@ form, #query{margin-top:20px}
  .actions{gap:14px}
  .toolbar{display:flex;align-items:center}
  .options{margin:0}
- footer small{order:0}
 }
 @media(min-width:800px){
  header{height:86px}
@@ -468,10 +466,29 @@ article>.photoBy{display:inline-block;margin:4px 0;font-size:12px}
 .credits h3{font:500 27px News;margin:28px 0 0;color:var(--green)}
 .credits a{font-size:15px}
 .photoView a{color:inherit}
-footer small a{line-height:2}
-footer .support{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
-footer .support svg{flex:none;color:var(--rust)}
-footer .support:is(:hover,:focus-visible){color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+footer.wrap{display:grid;grid-template-columns:1fr auto;gap:16px 8px;padding:24px 0 max(16px,env(safe-area-inset-bottom))}
+.footerIdentity,.footerLinks{display:flex;align-items:center;gap:24px}
+.footerIdentity small a{font-weight:700;color:var(--green)}
+footer .support{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;background:#f8e5da;color:#96391c;font-size:14px;font-weight:700}
+footer .support svg{width:17px;height:17px}
+footer .support:is(:hover,:focus-visible){background:#f3d7c6}
+.footerLinks{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--green);font-weight:600}
+.footerLinks>a,.footerLinks>button{display:flex;align-items:center;min-height:44px}
+.footerLinks [data-suggest]{margin-left:auto}
+.footerLinks>a:hover,.footerLinks>button:hover,.footerIdentity small a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ .footerIdentity{flex-direction:column;align-items:flex-start;gap:7px}
+ .footerLinks{display:grid;grid-template-columns:1fr auto;gap:0 8px}
+ .footerLinks [data-suggest]{margin:0;justify-self:start}
+ #privacy,#footerSocial{justify-self:end}
+ footer .brand{font-size:20px;gap:7px}
+ footer .brand img{width:31px}
+ footer .support{font-size:13px;padding:0 10px}
+}
+@media(max-width:360px){
+ footer .support{padding:0 7px;gap:5px}
+ .footerIdentity small{font-size:12px}
+}
 @media(min-width:800px){#heroCredit{bottom:22px;top:auto}.featureCredit{bottom:20px;right:4%}}
 
 .heroBackdrop[data-escada=amor],.feature[data-escada=amor]{background-position:50% 60%}
@@ -570,7 +587,7 @@ img[data-cover=camerino]{object-position:center 83%}
  :is(#hero,.feature)[data-escada=viaduto] h1{max-width:5.4em;font-size:clamp(50px,6vw,96px)}
 }
 
-#privacy{display:inline;text-decoration:underline;text-underline-offset:3px;line-height:2}
+
 #consent{border-top:1px solid var(--line);padding:24px 0 42px;font:400 14px/1.6 DM}
 #consent h2{font-size:26px;color:var(--green)}
 #consent p{max-width:78ch;margin:10px 0}
