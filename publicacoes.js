@@ -313,5 +313,32 @@ window.publicacoes = [
     "xy": null,
     "duration": "",
     "published": 0
+  },
+  {
+    "platform": "tiktok",
+    "id": "7721160215718137094",
+    "name": "Escadaria 14 de Outubro",
+    "city": "Guaíba",
+    "uf": "RS",
+    "xy": [
+      -51.323,
+      -30.109
+    ],
+    "kind": "walk",
+    "duration": "",
+    "published": 1797722702
+  },
+  {
+    "platform": "youtube",
+    "id": "ISA2__LVdac",
+    "name": "Escadaria 14 de Outubro",
+    "city": "Guaíba",
+    "uf": "RS",
+    "xy": [
+      -51.323,
+      -30.109
+    ],
+    "duration": "7:29",
+    "published": 0
   }
 ];
